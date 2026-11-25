@@ -241,6 +241,8 @@ class Unit:
 
     def drawAtk(self):
         frame_idx = int(self.UnitAtkAnimation * 12 / self.FrameRate) % len(self.AtkAnimations[self.UnitType])
+        if frame_idx < 1 and data["Units"][self.UnitType]["UnitPause"] == "True":
+            frame_idx = 1
         return self.AtkAnimations[self.UnitType][frame_idx]
 
     def drawPost(self):

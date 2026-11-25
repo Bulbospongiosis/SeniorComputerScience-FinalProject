@@ -43,6 +43,8 @@ class Enemy:
 
     def drawAtk(self):
         frame_idx = int(self.EnemyAtkAnimation * 12 / self.FrameRate) % len(self.EnemyAtkAnimations[self.EnemyType])
+        if frame_idx < 1 and data["Enemy"][self.EnemyType]["EnemyPause"] == "True":
+            frame_idx = 1
         return self.EnemyAtkAnimations[self.EnemyType][frame_idx]
 
     def drawPost(self):
