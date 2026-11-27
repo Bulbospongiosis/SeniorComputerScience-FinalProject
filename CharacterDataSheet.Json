@@ -30,7 +30,9 @@
             "UnitPrice":50,
             "UnitDamage":10,
             "UnitPause": "False",
-            "UnitAttackType": "Single"
+            "UnitAttackType": "Single",
+            "UnitHealthBarShiftX": 5,
+            "UnitHealthBarShiftY": -10
            
 
         },
@@ -47,7 +49,9 @@
             "UnitPrice":75,
             "UnitDamage":5,
             "UnitPause": "False",
-            "UnitAttackType": "Area"
+            "UnitAttackType": "Area",
+            "UnitHealthBarShiftX": -5,
+            "UnitHealthBarShiftY": -10
            
 
         },
@@ -64,7 +68,9 @@
             "UnitPrice":100,
             "UnitDamage":75,
             "UnitPause": "True",
-            "UnitAttackType": "Single"
+            "UnitAttackType": "Single",
+            "UnitHealthBarShiftX": 10,
+            "UnitHealthBarShiftY": 20
            
 
         }
@@ -82,7 +88,9 @@
             "UnitPrice":500,
             "UnitDamage":45,
             "UnitPause": "False",
-            "UnitAttackType": "Area"
+            "UnitAttackType": "Area",
+            "UnitHealthBarShiftX": 10,
+            "UnitHealthBarShiftY": 0
            
 
         },
@@ -99,7 +107,9 @@
             "UnitPrice":750,
             "UnitDamage":10,
             "UnitPause": "False",
-            "UnitAttackType": "Area"
+            "UnitAttackType": "Area",
+            "UnitHealthBarShiftX": 0,
+            "UnitHealthBarShiftY": 135
            
 
         }
@@ -117,7 +127,9 @@
             "UnitPrice":1250,
             "UnitDamage":300,
             "UnitPause": "False",
-            "UnitAttackType": "Area"
+            "UnitAttackType": "Area",
+            "UnitHealthBarShiftX": -10,
+            "UnitHealthBarShiftY": 225
            
 
         }
@@ -135,7 +147,9 @@
             "EnemyAtkCooldown":1,
             "EnemyDamage":1,
             "EnemyPause": "False",
-            "EnemyAttackType": "Area"
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": 10,
+            "EnemyHealthBarShiftY": -10
         }
     ]
 }

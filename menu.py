@@ -8,6 +8,8 @@ BLUE = (50,150,255)
 TITLE_FONT = pygame.font.Font("Fonts/ScratchKidsRegular-2vn5w.ttf", 175)
 HEADING_FONT = pygame.font.Font("Fonts/MinecraftTen-VGORe.ttf", 35)
 
+def mainmenuappear(screen,menuscreen):
+    screen.blit(menuscreen, (0, 0));
 
 def menuappear(AssignedButtonTypes,data,screen,background,UnitButtonSetup,input_index,displayUnit):
     # Draw original background

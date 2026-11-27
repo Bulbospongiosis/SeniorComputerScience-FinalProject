@@ -5,7 +5,7 @@ import sys
 import math
 import json
 from logic import UnitOperations, EnemyOperations
-from visuals import Draw, DrawButtons, textplacement
+from visuals import Draw, DrawButtons, textplacement,DrawHealth
 from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput
 from Unit import Unit
 from Enemy import Enemy
@@ -274,6 +274,7 @@ while running:
     if not menu:
         pygame.mixer.music.unpause()
         Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse)
+        DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY)
         UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHealth,screen,UnitY)
         Money = EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHealth,Money,screen,EnemyY)
         DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,True,StartButtonSetup)
