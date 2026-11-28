@@ -8,6 +8,8 @@ GREEN = (50,200,50)
 RED = (255,0,0)
 PURPLE = (128,0,128)
 ORANGE = (255, 165, 0)
+YELLOW = (255, 215, 0)
+
 
 WIDTH,HEIGHT = 1250,750
 
@@ -25,9 +27,6 @@ def DrawPlaceholders(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY
             pygame.draw.rect(screen,RED,(Units[i].UnitX + data["Units"][Units[i].UnitType]["UnitBlindspot"],UnitY,5,5))
             pygame.draw.rect(screen,BLACK,(Units[i].UnitX,UnitY,5,5))
             pygame.draw.rect(screen,GREEN,(Units[i].UnitX + Units[i].Range + data["Units"][Units[i].UnitType]["UnitPierce"],UnitY,5,5))
-            unitHealthX = data["Units"][Units[i].UnitType]["UnitHealthBarShiftX"] + Units[i].UnitX-data["Units"][Units[i].UnitType]["UnitSize"] + Units[i].Range + data["Units"][Units[i].UnitType]["UnitPierce"]
-            unitHealthY = UnitY + data["Units"][Units[i].UnitType]["UnitHealthBarShiftY"] - data["Units"][Units[i].UnitType]["UnitSize"]
-            pygame.draw.rect(screen,BLACK,(unitHealthX,unitHealthY,data["Units"][Units[i].UnitType]["UnitSize"] - Units[i].Range - data["Units"][Units[i].UnitType]["UnitPierce"],8))
             
     for i in range(EnemyCount):
         if Enemies[i].EnemyX < WIDTH:
@@ -40,11 +39,16 @@ def DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY):
             unitHealthX = data["Units"][Units[i].UnitType]["UnitHealthBarShiftX"] + Units[i].UnitX-data["Units"][Units[i].UnitType]["UnitSize"] + Units[i].Range + data["Units"][Units[i].UnitType]["UnitPierce"]
             unitHealthY = UnitY + data["Units"][Units[i].UnitType]["UnitHealthBarShiftY"] - data["Units"][Units[i].UnitType]["UnitSize"]
             pygame.draw.rect(screen,BLACK,(unitHealthX,unitHealthY,data["Units"][Units[i].UnitType]["UnitSize"] - Units[i].Range - data["Units"][Units[i].UnitType]["UnitPierce"],8))
-            pygame.draw.rect(screen,GREEN,(unitHealthX,unitHealthY,(data["Units"][Units[i].UnitType]["UnitSize"] - Units[i].Range - data["Units"][Units[i].UnitType]["UnitPierce"])*Units[i].UnitHealth/data["Units"][Units[i].UnitType]["UnitHealth"],8))
+            unitHealthRatio = Units[i].UnitHealth/data["Units"][Units[i].UnitType]["UnitHealth"]
+            pygame.draw.rect(screen,GREEN if unitHealthRatio > 0.5 else YELLOW if unitHealthRatio > 0.2 else RED,(unitHealthX,unitHealthY,(data["Units"][Units[i].UnitType]["UnitSize"] - Units[i].Range - data["Units"][Units[i].UnitType]["UnitPierce"])*unitHealthRatio,8))
             
     for i in range(EnemyCount):
-        if Enemies[i].EnemyX < WIDTH:
-            e = 1
+        if Enemies[i].EnemyX < WIDTH:  
+            enemyHealthX = Enemies[i].EnemyX + data["Enemy"][Enemies[i].EnemyType]["EnemyHealthBarShiftX"]
+            enemyHealthY = EnemyY + data["Enemy"][Enemies[i].EnemyType]["EnemyHealthBarShiftY"] - data["Enemy"][Enemies[i].EnemyType]["EnemySize"]
+            pygame.draw.rect(screen,BLACK,(enemyHealthX,enemyHealthY,data["Enemy"][Enemies[i].EnemyType]["EnemySize"] - Enemies[i].Range - data["Enemy"][Enemies[i].EnemyType]["EnemyPierce"],8))
+            enemyHealthRatio = Enemies[i].EnemyHealth/data["Enemy"][Enemies[i].EnemyType]["EnemyHealth"]
+            pygame.draw.rect(screen,GREEN if enemyHealthRatio > 0.5 else YELLOW if enemyHealthRatio > 0.2 else RED,(enemyHealthX,enemyHealthY,(data["Enemy"][Enemies[i].EnemyType]["EnemySize"] - Enemies[i].Range - data["Enemy"][Enemies[i].EnemyType]["EnemyPierce"])*enemyHealthRatio,8))
 def DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,Playing,StartButtonSetup):
     pygame.draw.rect(screen,BLACK,(90,515,770,220))
     for i in range(5):

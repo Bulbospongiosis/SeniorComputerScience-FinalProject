@@ -137,19 +137,19 @@
     ],
     "Enemy":[
         {
-            "EnemyHealth":100,
+            "EnemyHealth":10000,
             "EnemySpeed":5,
-            "EnemyRange":5,
-            "EnemySize":50, 
-            "EnemyBlindspot":10,
+            "EnemyRange":50,
+            "EnemySize":100, 
+            "EnemyBlindspot":0,
             "EnemyPierce":10,
             "EnemyCooldown":3,
             "EnemyAtkCooldown":1,
-            "EnemyDamage":1,
+            "EnemyDamage":10,
             "EnemyPause": "False",
             "EnemyAttackType": "Area",
-            "EnemyHealthBarShiftX": 10,
-            "EnemyHealthBarShiftY": -10
+            "EnemyHealthBarShiftX": 0,
+            "EnemyHealthBarShiftY": -20
         }
     ]
 }
