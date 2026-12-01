@@ -6,7 +6,7 @@ import math
 import json
 from logic import UnitOperations, EnemyOperations
 from visuals import Draw, DrawButtons, textplacement,DrawHealth
-from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel
+from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart
 from Unit import Unit
 from Enemy import Enemy
 
@@ -89,6 +89,8 @@ LevelSelectSetup = pygame.transform.scale(pygame.image.load('__Pngs__/selectButt
 LevelSelect = LevelSelectSetup.get_rect(center=(WIDTH/2 - 250,600))
 SettingsSetup = pygame.transform.scale(pygame.image.load('__Pngs__/selectButton.png').convert_alpha(), (324, 116))
 Settings = SettingsSetup.get_rect(center=(WIDTH/2 + 250,600))
+ResetSetup = pygame.transform.scale(pygame.image.load('__Pngs__/resetButton.png').convert_alpha(), (150, 50))
+Reset = SettingsSetup.get_rect(topleft=(100,450))
 UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/CatButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/TankButton.png').convert_alpha(), (150, 100)),
@@ -103,16 +105,16 @@ UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').
 
 
                    pygame.transform.scale(pygame.image.load('__Pngs__/Emptybutton.png').convert_alpha(), (150, 100))]
-UnitButton = [UnitButtonSetup[AssignedButtonTypes[0]].get_rect(topleft=(100 + 25, 500 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[1]].get_rect(topleft=(250 + 25, 500 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[2]].get_rect(topleft=(400 + 25, 500 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[3]].get_rect(topleft=(550 + 25, 500 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[4]].get_rect(topleft=(700 + 25, 500 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[5]].get_rect(topleft=(100 + 25, 600 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[6]].get_rect(topleft=(250 + 25, 600 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[7]].get_rect(topleft=(400 + 25, 600 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[8]].get_rect(topleft=(550 + 25, 600 + 25)),
-              UnitButtonSetup[AssignedButtonTypes[9]].get_rect(topleft=(700 + 25, 600 + 25))
+UnitButton = [UnitButtonSetup[AssignedButtonTypes[0]].get_rect(topleft=(100, 500 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[1]].get_rect(topleft=(250, 500 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[2]].get_rect(topleft=(400, 500 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[3]].get_rect(topleft=(550, 500 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[4]].get_rect(topleft=(700, 500 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[5]].get_rect(topleft=(100, 600 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[6]].get_rect(topleft=(250, 600 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[7]].get_rect(topleft=(400, 600 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[8]].get_rect(topleft=(550, 600 + 25)),
+              UnitButtonSetup[AssignedButtonTypes[9]].get_rect(topleft=(700, 600 + 25))
               ]
 
 BackgroundPlaceholders = [
@@ -161,7 +163,7 @@ def Button(position,numberclicked,unicode):
             break
 
     for i in range(len(UnitButton)):
-        if limitReached == False and ErrorCooldown[i] <= 0 and (UnitButton[i].collidepoint(position) or (numberclicked and (unicode -1 == i or unicode + 9 == i))) and Cooldown[i] >= data["Units"][AssignedButtonTypes[i]]["UnitCooldown"] * FrameRate and Units[NextAvailableUnit].UnitX == 0 and Money >= data["Units"][AssignedButtonTypes[i]]["UnitPrice"]:
+        if AssignedButtonTypes[i] != -1 and limitReached == False and ErrorCooldown[i] <= 0 and (UnitButton[i].collidepoint(position) or (numberclicked and (unicode -1 == i or unicode + 9 == i))) and Cooldown[i] >= data["Units"][AssignedButtonTypes[i]]["UnitCooldown"] * FrameRate and Units[NextAvailableUnit].UnitX == 0 and Money >= data["Units"][AssignedButtonTypes[i]]["UnitPrice"]:
             Units[NextAvailableUnit].UnitX = 1
             Units[NextAvailableUnit].UnitType = AssignedButtonTypes[i]
             Cooldown[i] = 0
@@ -348,6 +350,9 @@ while running:
                     menu = False
                     StatReset()
                     pygame.mixer.music.unpause()
+                if Reset.collidepoint(event.pos):
+                    AssignedButtonTypes = [-1] * 10
+                    nextAvailableButton = 0
                 if leftArrow.collidepoint(event.pos):
                     if input_index > 1:
                         input_index -= 1
@@ -400,7 +405,7 @@ while running:
             if event.key == pygame.K_RIGHT and menu and menuType == "LevelSelect":
                 if level_index < len(BackgroundPlaceholders) - 1:
                     level_index += 1
-            if event.key == pygame.K_SPACE and menu and menuType == "Select":
+            if event.key == pygame.K_SPACE and menu and menuType == "LevelSelect":
                 Level = ApplyLevel(Level,level_index)
                 menuType = "Select"        
                 
@@ -426,10 +431,10 @@ while running:
     elif menu and menuType == "Select":
         PlayMusic()
 
-        menuappear(AssignedButtonTypes,data,screen,select,UnitButtonSetup,input_index,displayUnit)
+        menuappear(AssignedButtonTypes,data,screen,select,UnitButtonSetup,input_index,displayUnit,ResetSetup)
 
         DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,False,StartButtonSetup)
-    
+        drawtextstart(screen)
     elif menu and menuType == "Main":
         PlayMusic()
         mainmenuappear(screen,menuscreen,LevelSelectSetup,SettingsSetup)
