@@ -31,10 +31,40 @@ class Enemy:
                 pygame.transform.scale(pygame.image.load('Duck/duckatk6.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
                 pygame.transform.scale(pygame.image.load('Duck/duckatk7.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"]))]
 
+    PigWalk = [pygame.transform.scale(pygame.image.load('Pig/pig0.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pig1.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pig2.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pig3.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pig4.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pig5.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pig6.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),]
+    PigAtk = [pygame.transform.scale(pygame.image.load('Pig/pigatk00.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk01.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk02.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk03.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk04.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk05.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk06.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk07.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk08.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk09.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk10.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk11.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk12.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk13.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Pig/pigatk14.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"]))]
+    PigPost = [pygame.transform.scale(pygame.image.load('Pig/pigatk15.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pigatk16.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pigatk17.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pigatk18.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pigatk19.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pigatk20.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Pig/pigatk01.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),]
+
     
-    EnemyWalkAnimations = [DuckWalk]
-    EnemyAtkAnimations = [DuckAtk]
-    EnemyPostAnimations = [DuckPost]
+    EnemyWalkAnimations = [DuckWalk,PigWalk]
+    EnemyAtkAnimations = [DuckAtk,PigAtk]
+    EnemyPostAnimations = [DuckPost,PigPost]
 
     def __init__(self,data):
         self.EnemyX = WIDTH

@@ -150,6 +150,21 @@
             "EnemyAttackType": "Single",
             "EnemyHealthBarShiftX": 0,
             "EnemyHealthBarShiftY": -10
+        },
+        {
+            "EnemyHealth":200,
+            "EnemySpeed":4,
+            "EnemyRange":15,
+            "EnemySize":100, 
+            "EnemyBlindspot":0,
+            "EnemyPierce":10,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":3,
+            "EnemyDamage":35,
+            "EnemyPause": "False",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": 0,
+            "EnemyHealthBarShiftY": -10
         }
     ]
 }

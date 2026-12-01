@@ -17,13 +17,15 @@ def spawnEnemies(screen,FrameRate,Level,Enemies,data,next):
                 match Second:
                     case 2:
                         spawn(0,Enemies,data,next)
+                    case 5:
+                        spawn(1,Enemies,data,next)
 def spawn(type,Enemies,data,next):
-    Enemies[0].EnemyX = WIDTH - 10
-    Enemies[0].EnemyType = type
-    Enemies[0].EnemyHealth = data["Enemy"][Enemies[0].EnemyType]["EnemyHealth"]
+    Enemies[next].EnemyX = WIDTH - 10
+    Enemies[next].EnemyType = type
+    Enemies[next].EnemyHealth = data["Enemy"][Enemies[next].EnemyType]["EnemyHealth"]
 def checkNextEnemy(Enemies):
     for i in range(len(Enemies)):
-        if Enemies[i].EnemyX == WIDTH:
+        if Enemies[i].EnemyX > WIDTH - 10:
             return i
 
 
