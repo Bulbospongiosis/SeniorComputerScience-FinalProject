@@ -14,17 +14,27 @@ screen = pygame.display.set_mode((WIDTH,HEIGHT))
 
 class Enemy:
     
-    DogTroopWalk = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
-                    pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"]))]
-    DogTroopAtk = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
-                    pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"]))]
-    DogTroopPost = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
-                    pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"]))]
+    DuckWalk = [pygame.transform.scale(pygame.image.load('Duck/duck0.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                    pygame.transform.scale(pygame.image.load('Duck/duck1.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                    pygame.transform.scale(pygame.image.load('Duck/duck2.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                    pygame.transform.scale(pygame.image.load('Duck/duck3.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                    pygame.transform.scale(pygame.image.load('Duck/duck4.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                    pygame.transform.scale(pygame.image.load('Duck/duck5.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                    pygame.transform.scale(pygame.image.load('Duck/duck6.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                    pygame.transform.scale(pygame.image.load('Duck/duck7.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"]))]
+    DuckAtk = [pygame.transform.scale(pygame.image.load('Duck/duckatk0.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Duck/duckatk1.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Duck/duckatk2.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"]))]
+    DuckPost = [pygame.transform.scale(pygame.image.load('Duck/duckatk3.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Duck/duckatk4.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Duck/duckatk5.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Duck/duckatk6.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Duck/duckatk7.png').convert_alpha(), (data["Enemy"][0]["EnemySize"], data["Enemy"][0]["EnemySize"]))]
 
     
-    EnemyWalkAnimations = [DogTroopWalk]
-    EnemyAtkAnimations = [DogTroopAtk]
-    EnemyPostAnimations = [DogTroopPost]
+    EnemyWalkAnimations = [DuckWalk]
+    EnemyAtkAnimations = [DuckAtk]
+    EnemyPostAnimations = [DuckPost]
 
     def __init__(self,data):
         self.EnemyX = WIDTH

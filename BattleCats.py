@@ -9,6 +9,7 @@ from visuals import Draw, DrawButtons, textplacement,DrawHealth
 from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart,settingsappear
 from Unit import Unit
 from Enemy import Enemy
+from spawning import checkNextEnemy, spawnEnemies
 
 
 with open("CharacterDataSheet.json", "r") as file:
@@ -326,9 +327,7 @@ def StatReset():
     NextAvailableUnit = 0
     NextAvailableEnemy = 0
 
-    Enemies[0].EnemyX = WIDTH - 10
-    Enemies[0].EnemyHealth = data["Enemy"][Enemies[0].EnemyType]["EnemyHealth"]
-    Enemies[0].EnemyType = 0
+    
 
 
 
@@ -458,6 +457,8 @@ while running:
         DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,True,StartButtonSetup)
         Cooldowns()
         textplacement(screen,data,Money,MoneyLimit,JewButtonLevel)
+        NextAvailableEnemy = checkNextEnemy(Enemies)
+        spawnEnemies(screen,FrameRate,Level,Enemies,data,NextAvailableEnemy)
         if limitReached == True:
                 warningFont = pygame.font.SysFont("arial", 25, bold=True)
                 warning = warningFont.render("Unit Limit Reached!", True, RED)
