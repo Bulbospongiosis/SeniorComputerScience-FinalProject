@@ -119,7 +119,7 @@ def textplacement(screen,data,Money,MoneyLimit,JewButtonLevel):
     MidText = pygame.font.Font('freesansbold.ttf',30)
     MidText2 = pygame.font.Font('freesansbold.ttf',36)
     TextSurf, TextRect = text_objects(str(int(Money)) + "¢/" + str(int(MoneyLimit)) + "¢", largeText)
-    TextRect.center = (WIDTH - 210,60)
+    TextRect.topright = (WIDTH - 25,20)
 
     #screen.blit(TextSurf,TextRect)
     screen.blit(render_thick_outlined_text((str(int(Money)) + "¢/" + str(int(MoneyLimit)) + "¢"), largeText, BLACK,WHITE,2),(TextRect))

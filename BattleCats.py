@@ -9,7 +9,7 @@ from visuals import Draw, DrawButtons, textplacement,DrawHealth
 from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart,settingsappear
 from Unit import Unit
 from Enemy import Enemy
-from spawning import checkNextEnemy, spawnEnemies
+from spawning import checkNextEnemy, spawnEnemies 
 
 
 with open("CharacterDataSheet.json", "r") as file:
