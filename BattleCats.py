@@ -6,7 +6,7 @@ import math
 import json
 from logic import UnitOperations, EnemyOperations
 from visuals import Draw, DrawButtons, textplacement,DrawHealth
-from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput
+from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel
 from Unit import Unit
 from Enemy import Enemy
 
@@ -75,13 +75,20 @@ Level = "Hell"
 
 
 #images
-background = pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (WIDTH,HEIGHT))
-DogHouse = pygame.transform.scale(pygame.image.load('__Pngs__/doghouse.png').convert_alpha(), (HEIGHT/1.5, HEIGHT/1.5))
+select = pygame.transform.scale(pygame.image.load('Background/selection.png').convert_alpha(), (WIDTH,HEIGHT))
+menuscreen = pygame.transform.scale(pygame.image.load('Background/menu.png').convert_alpha(), (WIDTH,HEIGHT))
+DogHouse = pygame.transform.scale(pygame.image.load('__Pngs__/doghouse.png').convert_alpha(), (HEIGHT/1.5, (HEIGHT/1.5)*(537/720)))
+
+
 
 JewButtonSetup = pygame.transform.scale(pygame.image.load('__Pngs__/JewButton.png').convert_alpha(), (240, 240))
 JewButton = JewButtonSetup.get_rect(topleft=(900+25,500+25))
 StartButtonSetup = pygame.transform.scale(pygame.image.load('__Pngs__/Startbutton.png').convert_alpha(), (240, 240))
 StartButton = StartButtonSetup.get_rect(topleft=(900+25,500+25))
+LevelSelectSetup = pygame.transform.scale(pygame.image.load('__Pngs__/selectButton.png').convert_alpha(), (324, 116))
+LevelSelect = LevelSelectSetup.get_rect(center=(WIDTH/2 - 250,600))
+SettingsSetup = pygame.transform.scale(pygame.image.load('__Pngs__/selectButton.png').convert_alpha(), (324, 116))
+Settings = SettingsSetup.get_rect(center=(WIDTH/2 + 250,600))
 UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/CatButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/TankButton.png').convert_alpha(), (150, 100)),
@@ -108,7 +115,32 @@ UnitButton = [UnitButtonSetup[AssignedButtonTypes[0]].get_rect(topleft=(100 + 25
               UnitButtonSetup[AssignedButtonTypes[9]].get_rect(topleft=(700 + 25, 600 + 25))
               ]
 
-
+BackgroundPlaceholders = [
+    pygame.transform.scale(pygame.image.load('Background/day.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/night.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/ruins.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/luza.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/incursion.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/hell.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/superhell.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/ultrahell.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/space.png').convert_alpha(), (150, 100)),
+    pygame.transform.scale(pygame.image.load('Background/thirdimpact.png').convert_alpha(), (150, 100))
+        
+]
+Backgrounds = [
+    pygame.transform.scale(pygame.image.load('Background/day.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/night.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/ruins.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/luza.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/incursion.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/hell.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/superhell.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/ultrahell.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/space.png').convert_alpha(), (WIDTH,HEIGHT)),
+    pygame.transform.scale(pygame.image.load('Background/thirdimpact.png').convert_alpha(), (WIDTH,HEIGHT))
+        
+]
 
 
 
@@ -183,11 +215,76 @@ def Cooldowns():
         if JewErrorCooldown <= 0:
             JewButtonError = False
 
-def PlayMusic():
-    if Level == "Hell":
-        pygame.mixer.music.load('__SFX__/theme.mp3')
 
-    pygame.mixer.music.play(-1)
+def PlayMusic():
+    global menu, Level, menuType, musicPlaying
+    if not menu and Level == "day" and not musicPlaying == "day":
+        pygame.mixer.music.unload()
+        pygame.mixer.music.load('__SFX__/day.mp3')
+        pygame.mixer.music.play(-1)
+        musicPlaying = "day"
+    if not menu and Level == "night" and not musicPlaying == "night":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/night.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "night"
+    if not menu and Level == "ruins" and not musicPlaying == "ruins":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/ruins.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "ruins"
+    if not menu and Level == "luza" and not musicPlaying == "luza":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/luza.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "luza"
+    if not menu and Level == "incursion" and not musicPlaying == "incursion":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/incursion.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "incursion"
+    if not menu and Level == "hell" and not musicPlaying == "hell":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/hell.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "hell"
+    if not menu and Level == "superhell" and not musicPlaying == "superhell":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/superhell.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "superhell"
+    if not menu and Level == "ultrahell" and not musicPlaying == "ultrahell":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/ultrahell.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "ultrahell"
+    if not menu and Level == "space" and not musicPlaying == "space":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/space.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "space"
+    if not menu and Level == "thirdimpact" and not musicPlaying == "thirdimpact":
+            pygame.mixer.music.unload()
+            pygame.mixer.music.load('__SFX__/thirdimpact.mp3')
+            pygame.mixer.music.play(-1)
+            musicPlaying = "thirdimpact"
+    if menu and menuType == "Main" and not musicPlaying == "Main":
+        pygame.mixer.music.unload()
+        pygame.mixer.music.load('__SFX__/main.mp3')
+        pygame.mixer.music.play(-1)
+        musicPlaying = "Main"
+    if menu and menuType == "Select" and not musicPlaying == "Select":
+        pygame.mixer.music.unload()
+        pygame.mixer.music.load('__SFX__/unitselect.mp3')
+        pygame.mixer.music.play(-1)
+        musicPlaying = "Select"
+    if menu and menuType == "LevelSelect" and not musicPlaying == "LevelSelect":
+        pygame.mixer.music.unload()
+        pygame.mixer.music.load('__SFX__/levelselect.mp3')
+        pygame.mixer.music.play(-1)
+        musicPlaying = "LevelSelect"
+
+    
 
 def StatReset():
     global Cooldown, ButtonError, ErrorCooldown, Money, BaseMoneySpeed, MoneyLimit, JewButtonLevel, NextAvailableUnit, NextAvailableEnemy, UnitBaseHealth, EnemyBaseHealth
@@ -223,57 +320,97 @@ def StatReset():
     Enemies[0].EnemyType = 0
 
 
-PlayMusic()
+
 StatReset()
 menu = True
+menuType = "Main"
 running = True
+musicPlaying = "N/A"
+PlayMusic()
 nextAvailableButton = 0
-input_index = 0
-leftArrow = pygame.Rect((WIDTH/2)-400,200,150,200)
-rightArrow = pygame.Rect((WIDTH/2)+250,200,150,200)
+input_index = 1
+level_index = 0
+leftArrow = pygame.Rect((WIDTH/2)-400,300,150,200)
+rightArrow = pygame.Rect((WIDTH/2)+250,300,150,200)
+backgroundshift = [5,5,-20,-140,-75,-30,-90,-15,-15,-100]
 while running:
     displayUnit = pygame.transform.scale(UnitButtonSetup[input_index],(300,200))
     displayButton = displayUnit.get_rect(topleft=((WIDTH/2)-150,200))
+    displayBackground = pygame.transform.scale(BackgroundPlaceholders[level_index],(300,200))
+    displayBGButton = displayBackground.get_rect(topleft=((WIDTH/2)-150,300))
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
         if event.type == pygame.MOUSEBUTTONUP:
-            if menu:
+            if menu and menuType == "Select":
                 if StartButton.collidepoint(event.pos):
                     menu = False
                     StatReset()
                     pygame.mixer.music.unpause()
                 if leftArrow.collidepoint(event.pos):
-                    if input_index > 0:
+                    if input_index > 1:
                         input_index -= 1
                 if rightArrow.collidepoint(event.pos):
                     if input_index < len(UnitButtonSetup) - 2:
                         input_index += 1
                 if displayButton.collidepoint(event.pos):
                     nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,input_index)
+            if menu and menuType == "Main":
+                if LevelSelect.collidepoint(event.pos):
+                    menuType = "LevelSelect"
+                    Level = "N/A"
+                if Settings.collidepoint(event.pos):
+                    menuType = "Settings"
+            
+            if menu and menuType == "LevelSelect":
+                if leftArrow.collidepoint(event.pos):
+                    if level_index > 0:
+                        level_index -= 1
+                if rightArrow.collidepoint(event.pos):
+                    if level_index < len(BackgroundPlaceholders) - 1:
+                        level_index += 1
+                if displayBGButton.collidepoint(event.pos):
+                    Level = ApplyLevel(Level,level_index)
+                    menuType = "Select"
+            
+                    
             else:
                 Button(event.pos,False,-1000)
 
         if event.type == pygame.KEYDOWN:
             if not menu and event.unicode.isdigit():
                 Button((-100,-100),True,int(event.unicode))
-            if event.key == pygame.K_LEFT and menu:
-                if input_index > 0:
+            if event.key == pygame.K_LEFT and menu and menuType == "Select":
+                if input_index > 1:
                     input_index -= 1
                 print("shift left")
-            if event.key == pygame.K_RIGHT and menu:
+            if event.key == pygame.K_RIGHT and menu and menuType == "Select":
                 if input_index < len(UnitButtonSetup) - 2:
                     input_index += 1
                 print(input_index)
-            if event.key == pygame.K_SPACE and menu:
+            if event.key == pygame.K_SPACE and menu and menuType == "Select":
                 nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,input_index)
+            
+            
+            if event.key == pygame.K_LEFT and menu and menuType == "LevelSelect":
+                if level_index > 0:
+                    level_index -= 1
+                
+            if event.key == pygame.K_RIGHT and menu and menuType == "LevelSelect":
+                if level_index < len(BackgroundPlaceholders) - 1:
+                    level_index += 1
+            if event.key == pygame.K_SPACE and menu and menuType == "Select":
+                Level = ApplyLevel(Level,level_index)
+                menuType = "Select"        
+                
         
 
 
     if not menu:
+        PlayMusic()
         pygame.mixer.music.unpause()
-        Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse)
+        Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,Backgrounds[level_index],backgroundshift[level_index])
         DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY)
         UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHealth,screen,UnitY)
         Money = EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHealth,Money,screen,EnemyY)
@@ -286,12 +423,21 @@ while running:
                 screen.blit(warning, warning.get_rect(center=(WIDTH/2, 200)))
         
 
-    else:
-        pygame.mixer.music.pause()
+    elif menu and menuType == "Select":
+        PlayMusic()
 
-        menuappear(AssignedButtonTypes,data,screen,background,UnitButtonSetup,input_index,displayUnit)
+        menuappear(AssignedButtonTypes,data,screen,select,UnitButtonSetup,input_index,displayUnit)
 
         DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,False,StartButtonSetup)
+    
+    elif menu and menuType == "Main":
+        PlayMusic()
+        mainmenuappear(screen,menuscreen,LevelSelectSetup,SettingsSetup)
+
+    elif menu and menuType == "LevelSelect":
+        PlayMusic()
+        levelselectappear(screen,displayBackground,select,level_index)
+
 
     keys = pygame.key.get_pressed()
     pygame.display.flip()

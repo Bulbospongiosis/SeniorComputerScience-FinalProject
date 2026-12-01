@@ -1,16 +1,42 @@
 import pygame
+import os
+import json
 
 pygame.font.init()
+WIDTH,HEIGHT = 1250,750
 
 WHITE = (255,255,255)
 BLUE = (50,150,255)
+BLACK = (0,0,0)
+BLACKISH = (35,0,20)
 
 TITLE_FONT = pygame.font.Font("Fonts/ScratchKidsRegular-2vn5w.ttf", 175)
+TITLE_FONT2 = pygame.font.Font("Fonts/ScratchKidsRegular-2vn5w.ttf", 200)
 HEADING_FONT = pygame.font.Font("Fonts/MinecraftTen-VGORe.ttf", 35)
 
-def mainmenuappear(screen,menuscreen):
-    screen.blit(menuscreen, (0, 0));
 
+
+def mainmenuappear(screen,menuscreen,LevelSelectSetup,SettingsSetup):
+    screen.blit(menuscreen, (0, 0))
+    title = TITLE_FONT2.render("BATTLE KATS", True, BLACK)
+    screen.blit(title, title.get_rect(center=(WIDTH // 2, 300)))
+    screen.blit(LevelSelectSetup, (WIDTH/2 - 324/2 - 250, 600-116/2))
+    screen.blit(SettingsSetup, (WIDTH/2 - 324/2 + 250, 600-116/2))
+def levelselectappear(screen,image,background,level_index):
+    screen.blit(background, (0, 0))
+    screen.blit(image, ((WIDTH/2)-150,300))
+    title = TITLE_FONT.render("BATTLE KATS", True, BLACK)
+    screen.blit(title, title.get_rect(center=(WIDTH // 2, 105)))
+    pygame.draw.polygon(screen,BLACK,(((WIDTH/2)-250,300),((WIDTH/2)-250,500),((WIDTH/2)-400,400)))
+    pygame.draw.polygon(screen,BLACK,(((WIDTH/2)+250,300),((WIDTH/2)+250,500),((WIDTH/2)+400,400)))
+    levels = ["day","night","ruins","luza","incursion","hell","superhell","ultrahell","space","thirdimpact"]
+    levelNameColor = [BLACK,WHITE,BLACK,BLACK,WHITE,(100,0,0),(50,0,0),(30,0,0),WHITE,WHITE,WHITE]
+    levelName = HEADING_FONT.render(levels[level_index], True, levelNameColor[level_index])
+    screen.blit(levelName, levelName.get_rect(center=(WIDTH // 2, 400)))
+    
+def ApplyLevel(Level,level_index):
+    levels = ["day","night","ruins","luza","incursion","hell","superhell","ultrahell","space","thirdimpact"]
+    return levels[level_index]
 def menuappear(AssignedButtonTypes,data,screen,background,UnitButtonSetup,input_index,displayUnit):
     # Draw original background
     screen.blit(background, (0, 0))
@@ -18,23 +44,23 @@ def menuappear(AssignedButtonTypes,data,screen,background,UnitButtonSetup,input_
     WIDTH, HEIGHT = screen.get_size()
 
     # Game title
-    title = TITLE_FONT.render("BATTLE KATS", True, WHITE)
+    title = TITLE_FONT.render("BATTLE KATS", True, BLACK)
     screen.blit(title, title.get_rect(center=(WIDTH // 2, 105)))
 
     # Title underline
     #pygame.draw.line(screen, BLUE, (400, 110), (850, 110), 3)
 
     # Character selection heading
-    heading = HEADING_FONT.render("CHOOSE YOUR TEAM", True, WHITE)
-    screen.blit(heading, heading.get_rect(center=(480, 475)))
+    heading = HEADING_FONT.render("CHOOSE YOUR TEAM", True, BLACK)
+    screen.blit(heading, heading.get_rect(center=(480, 480)))
 
     # Character selection border
-    pygame.draw.rect(screen, BLUE, (85, 510, 780, 232), 2)
+    pygame.draw.rect(screen, BLACKISH, (85, 510, 780, 232), 2)
 
     screen.blit(displayUnit, ((WIDTH/2)-150,200))
 
-    pygame.draw.polygon(screen,WHITE,(((WIDTH/2)-250,200),((WIDTH/2)-250,400),((WIDTH/2)-400,300)))
-    pygame.draw.polygon(screen,WHITE,(((WIDTH/2)+250,200),((WIDTH/2)+250,400),((WIDTH/2)+400,300)))
+    pygame.draw.polygon(screen,BLACK,(((WIDTH/2)-250,200),((WIDTH/2)-250,400),((WIDTH/2)-400,300)))
+    pygame.draw.polygon(screen,BLACK,(((WIDTH/2)+250,200),((WIDTH/2)+250,400),((WIDTH/2)+400,300)))
 
 def ShiftInputLeft(input_index):
     

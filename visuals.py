@@ -13,11 +13,16 @@ YELLOW = (255, 215, 0)
 
 WIDTH,HEIGHT = 1250,750
 
-def Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse):
+def Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,bg,shift):
     screen.fill(WHITE)
-    screen.blit(DogHouse, (1010,100))
+    screen.blit(bg, (0,shift))
+    screen.blit(DogHouse, (1010,103))
+    rect_surface = pygame.Surface((WIDTH, 100), pygame.SRCALPHA)
+    pygame.draw.rect(rect_surface, (0, 0, 0, 128), rect_surface.get_rect())
+    screen.blit(rect_surface, (0, UnitY))
     pygame.draw.rect(screen,BLACK,(0,UnitY+25,WIDTH,500))
     pygame.draw.rect(screen,WHITE,(935,600,175,90))
+    
     
     DrawPlaceholders(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY)
     
