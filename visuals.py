@@ -121,8 +121,8 @@ def textplacement(screen,data,Money,MoneyLimit,JewButtonLevel):
     TextSurf, TextRect = text_objects(str(int(Money)) + "¢/" + str(int(MoneyLimit)) + "¢", largeText)
     TextRect.center = (WIDTH - 210,60)
 
-    screen.blit(TextSurf,TextRect)
-
+    #screen.blit(TextSurf,TextRect)
+    screen.blit(render_thick_outlined_text((str(int(Money)) + "¢/" + str(int(MoneyLimit)) + "¢"), largeText, BLACK,WHITE,2),(TextRect))
     if JewButtonLevel < 6:
         screen.blit(render_thick_outlined_text((str(int(MoneyLimit - 1500)) + "¢" ), MidText, BLACK,WHITE,2),(976,685))
     elif JewButtonLevel < 8:

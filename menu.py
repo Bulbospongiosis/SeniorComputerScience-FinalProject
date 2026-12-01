@@ -3,6 +3,7 @@ import os
 import json
 
 pygame.font.init()
+pygame.init()
 WIDTH,HEIGHT = 1250,750
 
 WHITE = (255,255,255)
@@ -18,12 +19,51 @@ mini_font = pygame.font.Font("Fonts/MinecraftTen-VGORe.ttf", 20)
 
 
 
+def settingsappear(screen,volume,bg,volsetup,volsquare,volsquares,backArrow):
+    screen.blit(bg,(0,0))
+    title = TITLE_FONT2.render("BATTLE KATS SETTINGS", True, BLACK)
+    screen.blit(title, title.get_rect(center=(WIDTH // 2, 100)))
+    vol = HEADING_FONT.render("Volume", True, BLACK)
+    screen.blit(vol, vol.get_rect(center=(210, 250)))
+    screen.blit(volsetup,(150,300))
+
+    pygame.draw.rect(screen,(200,200,200),(250,300,60,60))
+    pygame.draw.rect(screen,(200,200,200),(820,300,60,60))
+
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 1 or volume == 0 else (30,255,30),volsquares[0])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 2 or volume == 0 else (30,255,30),volsquares[1])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 3 or volume == 0 else (30,255,30),volsquares[2])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 4 or volume == 0 else (30,255,30),volsquares[3])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 5 or volume == 0 else (30,255,30),volsquares[4])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 6 or volume == 0 else (30,255,30),volsquares[5])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 7 or volume == 0 else (30,255,30),volsquares[6])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 8 or volume == 0 else (30,255,30),volsquares[7])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 9 or volume == 0 else (30,255,30),volsquares[8])
+    pygame.draw.rect(screen,(150,150,150) if volsquare < 10 or volume == 0 else (30,255,30),volsquares[9])
+
+    plus = START_FONT.render("+", True, BLACK)
+    screen.blit(plus, plus.get_rect(center=(850, 335)))
+    min = START_FONT.render("-", True, BLACK)
+    screen.blit(min, min.get_rect(center=(280, 335)))
+
+    pygame.draw.rect(screen,BLACK,(1095,595,110,110))
+    pygame.draw.rect(screen,(150,150,150),(1100,600,100,100))
+    screen.blit(backArrow,backArrow.get_rect(center=(1150,650)))
+
+    if volume == 0:
+        pygame.draw.line(screen,(255,0,0),(150,300),(225,360),6)
+        pygame.draw.line(screen,(255,0,0),(225,300),(150,360),6)
+
 def mainmenuappear(screen,menuscreen,LevelSelectSetup,SettingsSetup):
     screen.blit(menuscreen, (0, 0))
     title = TITLE_FONT2.render("BATTLE KATS", True, BLACK)
     screen.blit(title, title.get_rect(center=(WIDTH // 2, 300)))
     screen.blit(LevelSelectSetup, (WIDTH/2 - 324/2 - 250, 600-116/2))
     screen.blit(SettingsSetup, (WIDTH/2 - 324/2 + 250, 600-116/2))
+    start = HEADING_FONT.render("PLAY", True, BLACK)
+    screen.blit(start, start.get_rect(center=(WIDTH/2 - 250, 605)))
+    setting = HEADING_FONT.render("SETTINGS", True, BLACK)
+    screen.blit(setting, setting.get_rect(center=(WIDTH/2 + 250, 605)))
 def levelselectappear(screen,image,background,level_index):
     screen.blit(background, (0, 0))
     screen.blit(image, ((WIDTH/2)-150,300))

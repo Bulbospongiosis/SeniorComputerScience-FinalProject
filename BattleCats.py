@@ -6,7 +6,7 @@ import math
 import json
 from logic import UnitOperations, EnemyOperations
 from visuals import Draw, DrawButtons, textplacement,DrawHealth
-from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart
+from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart,settingsappear
 from Unit import Unit
 from Enemy import Enemy
 
@@ -91,6 +91,9 @@ SettingsSetup = pygame.transform.scale(pygame.image.load('__Pngs__/selectButton.
 Settings = SettingsSetup.get_rect(center=(WIDTH/2 + 250,600))
 ResetSetup = pygame.transform.scale(pygame.image.load('__Pngs__/resetButton.png').convert_alpha(), (150, 50))
 Reset = SettingsSetup.get_rect(topleft=(100,450))
+backArrow = pygame.transform.scale(pygame.image.load('__Pngs__/backArrow.png').convert_alpha(), (80, 80))
+VolSetup = pygame.transform.scale(pygame.image.load('__Pngs__/volume.png').convert_alpha(), (75, 60))
+Vol = VolSetup.get_rect(topleft=(100,300))
 UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/CatButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/TankButton.png').convert_alpha(), (150, 100)),
@@ -163,7 +166,7 @@ def Button(position,numberclicked,unicode):
             break
 
     for i in range(len(UnitButton)):
-        if AssignedButtonTypes[i] != -1 and limitReached == False and ErrorCooldown[i] <= 0 and (UnitButton[i].collidepoint(position) or (numberclicked and (unicode -1 == i or unicode + 9 == i))) and Cooldown[i] >= data["Units"][AssignedButtonTypes[i]]["UnitCooldown"] * FrameRate and Units[NextAvailableUnit].UnitX == 0 and Money >= data["Units"][AssignedButtonTypes[i]]["UnitPrice"]:
+        if (AssignedButtonTypes[i] != -1 and not menu) and limitReached == False and ErrorCooldown[i] <= 0 and (UnitButton[i].collidepoint(position) or (numberclicked and (unicode -1 == i or unicode + 9 == i))) and Cooldown[i] >= data["Units"][AssignedButtonTypes[i]]["UnitCooldown"] * FrameRate and Units[NextAvailableUnit].UnitX == 0 and Money >= data["Units"][AssignedButtonTypes[i]]["UnitPrice"]:
             Units[NextAvailableUnit].UnitX = 1
             Units[NextAvailableUnit].UnitType = AssignedButtonTypes[i]
             Cooldown[i] = 0
@@ -182,7 +185,7 @@ def Button(position,numberclicked,unicode):
                     limitReached = False
                     break
         else:
-            if (UnitButton[i].collidepoint(position) or (numberclicked and (unicode -1 == i or unicode + 9 == i))):
+            if (UnitButton[i].collidepoint(position) or (numberclicked and (unicode -1 == i or unicode + 9 == i))) and not menu:
                 ButtonError[i] = True
                 ErrorCooldown[i] = 0.15 * FrameRate
             
@@ -219,7 +222,8 @@ def Cooldowns():
 
 
 def PlayMusic():
-    global menu, Level, menuType, musicPlaying
+    global menu, Level, menuType, musicPlaying,volume
+    pygame.mixer.music.set_volume(volume)
     if not menu and Level == "day" and not musicPlaying == "day":
         pygame.mixer.music.unload()
         pygame.mixer.music.load('__SFX__/day.mp3')
@@ -285,6 +289,11 @@ def PlayMusic():
         pygame.mixer.music.load('__SFX__/levelselect.mp3')
         pygame.mixer.music.play(-1)
         musicPlaying = "LevelSelect"
+    if menu and menuType == "Settings" and not musicPlaying == "Settings":
+        pygame.mixer.music.unload()
+        pygame.mixer.music.load('__SFX__/unitselect.mp3')
+        pygame.mixer.music.play(-1)
+        musicPlaying = "Settings"
 
     
 
@@ -328,6 +337,7 @@ menu = True
 menuType = "Main"
 running = True
 musicPlaying = "N/A"
+volume = 1
 PlayMusic()
 nextAvailableButton = 0
 input_index = 1
@@ -335,6 +345,11 @@ level_index = 0
 leftArrow = pygame.Rect((WIDTH/2)-400,300,150,200)
 rightArrow = pygame.Rect((WIDTH/2)+250,300,150,200)
 backgroundshift = [5,5,-20,-140,-75,-30,-90,-15,-15,-100]
+volsquare = 10
+voldown = pygame.Rect(250,300,60,60)
+volup = pygame.Rect(820,300,60,60)
+volsquares = [(320,300,40,60),(370,300,40,60),(420,300,40,60),(470,300,40,60),(520,300,40,60),(570,300,40,60),(620,300,40,60),(670,300,40,60),(720,300,40,60),(770,300,40,60)]
+SettingsBack = pygame.Rect(1100,600,100,100)
 while running:
     displayUnit = pygame.transform.scale(UnitButtonSetup[input_index],(300,200))
     displayButton = displayUnit.get_rect(topleft=((WIDTH/2)-150,200))
@@ -378,6 +393,27 @@ while running:
                 if displayBGButton.collidepoint(event.pos):
                     Level = ApplyLevel(Level,level_index)
                     menuType = "Select"
+            if menu and menuType == "Settings":
+                if Vol.collidepoint(event.pos):
+                    if volume > 0:
+                        volume = 0
+                    else:
+                        volume = volsquare / 10
+                if voldown.collidepoint(event.pos):
+                    if volsquare > 0:
+                        volsquare -= 1
+                        volume = volsquare/10
+                if volup.collidepoint(event.pos):
+                    if volsquare < 10:
+                        volsquare += 1
+                        volume = volsquare/10
+                for i in range(len(volsquares)):
+                    temp = pygame.Rect(volsquares[i])
+                    if temp.collidepoint(event.pos):
+                        volsquare = i + 1
+                        volume = volsquare/10
+                if SettingsBack.collidepoint(event.pos):
+                    menuType = "Main"
             
                     
             else:
@@ -442,6 +478,10 @@ while running:
     elif menu and menuType == "LevelSelect":
         PlayMusic()
         levelselectappear(screen,displayBackground,select,level_index)
+
+    elif menu and menuType == "Settings":
+        PlayMusic()
+        settingsappear(screen,volume,select,VolSetup,volsquare,volsquares,backArrow)
 
 
     keys = pygame.key.get_pressed()
