@@ -5,7 +5,7 @@ import sys
 import math
 import json
 from logic import UnitOperations, EnemyOperations
-from visuals import Draw, DrawButtons, textplacement,DrawHealth
+from visuals import Draw, DrawButtons, textplacement, DrawHealth, DrawBaseHealth
 from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart,settingsappear
 from Unit import Unit
 from Enemy import Enemy
@@ -38,6 +38,8 @@ FrameRate = 60
 
 UnitCount = 50
 UnitBaseHealth = 5000
+ShowFriendlyHP = True
+HPBarsToggle = pygame.Rect(650, 415, 130, 60)
 UnitY = HEIGHT - 275
 Units = []
 for i in range(UnitCount):
@@ -393,6 +395,8 @@ while running:
                     Level = ApplyLevel(Level,level_index)
                     menuType = "Select"
             if menu and menuType == "Settings":
+                if HPBarsToggle.collidepoint(event.pos):
+                    ShowFriendlyHP = not ShowFriendlyHP
                 if Vol.collidepoint(event.pos):
                     if volume > 0:
                         volume = 0
@@ -451,7 +455,8 @@ while running:
         PlayMusic()
         pygame.mixer.music.unpause()
         Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,Backgrounds[level_index],backgroundshift[level_index])
-        DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY)
+        DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowFriendlyHP)
+        DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowFriendlyHP)
         UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHealth,screen,UnitY)
         Money = EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHealth,Money,screen,EnemyY)
         DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,True,StartButtonSetup)
@@ -482,7 +487,7 @@ while running:
 
     elif menu and menuType == "Settings":
         PlayMusic()
-        settingsappear(screen,volume,select,VolSetup,volsquare,volsquares,backArrow)
+        settingsappear(screen,volume,select,VolSetup,volsquare,volsquares,backArrow,ShowFriendlyHP)
 
 
     keys = pygame.key.get_pressed()
