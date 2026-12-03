@@ -131,10 +131,47 @@ class Enemy:
                 pygame.transform.scale(pygame.image.load('Witch/witchatk14.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
                 pygame.transform.scale(pygame.image.load('Witch/witchatk15.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),]
 
+    EarthWalk = [pygame.transform.scale(pygame.image.load('EarthMonkey/earth0.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earth1.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earth2.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earth3.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earth4.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earth5.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),]
+    EarthAtk = [pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk00.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk01.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk02.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk03.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk04.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk05.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk06.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk07.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk08.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk09.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk10.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk11.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk12.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk13.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk14.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk15.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk16.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk17.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk18.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk19.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk20.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),]
+    EarthPost = [pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk21.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk22.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk23.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk24.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk25.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk26.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk27.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('EarthMonkey/earthatk00.png').convert_alpha(), (data["Enemy"][5]["EnemySize"], data["Enemy"][5]["EnemySize"])),]
 
-    EnemyWalkAnimations = [DuckWalk,PigWalk,SwordWalk,WizWalk,WitchWalk]
-    EnemyAtkAnimations = [DuckAtk,PigAtk,SwordAtk,WizAtk,WitchAtk]
-    EnemyPostAnimations = [DuckPost,PigPost,SwordPost,WizPost,WitchPost]
+
+
+    EnemyWalkAnimations = [DuckWalk,PigWalk,SwordWalk,WizWalk,WitchWalk,EarthWalk]
+    EnemyAtkAnimations = [DuckAtk,PigAtk,SwordAtk,WizAtk,WitchAtk,EarthAtk]
+    EnemyPostAnimations = [DuckPost,PigPost,SwordPost,WizPost,WitchPost,EarthPost]
 
     def __init__(self,data):
         self.EnemyX = WIDTH
@@ -146,6 +183,7 @@ class Enemy:
         self.EnemyHealth = 0
         self.FrameRate = 60
         self.Range = data["Enemy"][self.EnemyType]["EnemyRange"] + random.randint(-2, 2)
+        self.EnemyAttacking = False
 
     def drawWalk(self):
         frame_idx = int(self.EnemyAnimation * 12 / self.FrameRate) % len(self.EnemyWalkAnimations[self.EnemyType])
@@ -166,3 +204,4 @@ class Enemy:
 
     def spawn(self):
         self.Range = data["Enemy"][self.EnemyType]["EnemyRange"] + random.randint(-2, 2)
+        self.EnemyAttacking = False

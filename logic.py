@@ -15,7 +15,7 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
         if Units[i].UnitCooldown >= 0:
             Units[i].UnitCooldown -= 1
         if (Units[i].UnitCooldown <= 0 and data["Units"][Units[i].UnitType]["UnitPause"] == "True") or (data["Units"][Units[i].UnitType]["UnitPause"] == "False" and Units[i].UnitPostAnimation >= max_post_ticks - 1):
-            if (Units[i].UnitX + 120 < WIDTH - Units[i].Range and abs(Units[i].UnitX - FrontmostEnemy(Enemies,EnemyCount)) > Units[i].Range) and Units[i].UnitX > 0:
+            if (Units[i].UnitX + 120 < WIDTH - Units[i].Range and abs(Units[i].UnitX - FrontmostEnemy(Enemies,EnemyCount)) > Units[i].Range) and Units[i].UnitX > 0 and not Units[i].UnitAttacking:
 
                 Units[i].UnitX += data["Units"][Units[i].UnitType]["UnitSpeed"]*24/FrameRate
                 Units[i].UnitAtkAnimation = 0
@@ -27,6 +27,7 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
             elif Units[i].UnitX > 0:
 
                 if Units[i].UnitCooldown <= 0:
+                    Units[i].UnitAttacking = True
                     ticks_per_frame = max(1, FrameRate // 12)
                     max_atk_ticks = len(Units[i].AtkAnimations[Units[i].UnitType]) * ticks_per_frame
                     if Units[i].UnitAtkAnimation >= max_atk_ticks - 1:
@@ -61,6 +62,7 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
                     if Units[i].UnitPostAnimation >= max_post_ticks - 1:
                         Units[i].UnitAtkAnimation = 0
                         screen.blit(Units[i].drawStand(),unitSize)
+                        Units[i].UnitAttacking = False
                     else:
                         screen.blit(Units[i].drawPost(),unitSize)
                         Units[i].UnitPostAnimation += 1
@@ -69,6 +71,7 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
             if Units[i].UnitPostAnimation >= max_post_ticks - 1:
                 Units[i].UnitAtkAnimation = 0
                 screen.blit(Units[i].drawStand(),unitSize)
+                Units[i].UnitAttacking = False
             else:
                 screen.blit(Units[i].drawPost(),unitSize)
                 Units[i].UnitPostAnimation += 1
@@ -93,7 +96,7 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
             Enemies[i].EnemyCooldown -= 1
 
         if (Enemies[i].EnemyCooldown <= 0 and data["Enemy"][Enemies[i].EnemyType]["EnemyPause"] == "True") or (data["Enemy"][Enemies[i].EnemyType]["EnemyPause"] == "False" and Enemies[i].EnemyPostAnimation >= max_post_ticks - 1):
-            if (Enemies[i].EnemyX - 120 > Enemies[i].Range and abs(Enemies[i].EnemyX - FrontmostUnit(Units,UnitCount)) > Enemies[i].Range) and Enemies[i].EnemyX < WIDTH:
+            if (Enemies[i].EnemyX - 120 > Enemies[i].Range and abs(Enemies[i].EnemyX - FrontmostUnit(Units,UnitCount)) > Enemies[i].Range) and Enemies[i].EnemyX < WIDTH and not Enemies[i].EnemyAttacking:
 
                 Enemies[i].EnemyX -= data["Enemy"][Enemies[i].EnemyType]["EnemySpeed"]*24/FrameRate
                 Enemies[i].EnemyAtkAnimation = 0
@@ -104,6 +107,7 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
             elif Enemies[i].EnemyX < WIDTH:
 
                 if Enemies[i].EnemyCooldown <= 0:
+                    Enemies[i].EnemyAttacking = True
                     ticks_per_frame = max(1, FrameRate // 12)
                     max_atk_ticks = len(Enemies[i].EnemyAtkAnimations[Enemies[i].EnemyType]) * ticks_per_frame
 
@@ -140,6 +144,7 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
                     if Enemies[i].EnemyPostAnimation >= max_post_ticks - 1:
                         Enemies[i].EnemyAtkAnimation = 0
                         screen.blit(Enemies[i].drawStand(),enemySize)
+                        Enemies[i].EnemyAttacking = False
                     else:
                         screen.blit(Enemies[i].drawPost(),enemySize)
                         Enemies[i].EnemyPostAnimation += 1
@@ -148,6 +153,7 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
             if Enemies[i].EnemyPostAnimation >= max_post_ticks - 1:
                 Enemies[i].EnemyAtkAnimation = 0
                 screen.blit(Enemies[i].drawStand(),enemySize)
+                Enemies[i].EnemyAttacking = False
             else:
                 screen.blit(Enemies[i].drawPost(),enemySize)
                 Enemies[i].EnemyPostAnimation += 1

@@ -162,7 +162,7 @@ def Button(position,numberclicked,unicode):
 
     limitReached = True
 
-    for i in range(NextAvailableUnit, UnitCount):
+    for i in range(UnitCount):
         if Units[i].UnitX == 0:
             NextAvailableUnit = i
             limitReached = False
@@ -345,6 +345,8 @@ input_index = 1
 level_index = 0
 leftArrow = pygame.Rect((WIDTH/2)-400,300,150,200)
 rightArrow = pygame.Rect((WIDTH/2)+250,300,150,200)
+leftArrow2 = pygame.Rect((WIDTH/2)-400,200,150,200)
+rightArrow2 = pygame.Rect((WIDTH/2)+250,200,150,200)
 backgroundshift = [5,5,-20,-140,-75,-30,-90,-15,-15,-100]
 volsquare = 10
 voldown = pygame.Rect(250,300,60,60)
@@ -369,10 +371,10 @@ while running:
                 if Reset.collidepoint(event.pos):
                     AssignedButtonTypes = [-1] * 10
                     nextAvailableButton = 0
-                if leftArrow.collidepoint(event.pos):
+                if leftArrow2.collidepoint(event.pos):
                     if input_index > 1:
                         input_index -= 1
-                if rightArrow.collidepoint(event.pos):
+                if rightArrow2.collidepoint(event.pos):
                     if input_index < len(UnitButtonSetup) - 2:
                         input_index += 1
                 if displayButton.collidepoint(event.pos):

@@ -86,7 +86,7 @@
             "UnitCooldown":20,
             "UnitAtkCooldown":0,
             "UnitPrice":500,
-            "UnitDamage":45,
+            "UnitDamage":65,
             "UnitPause": "False",
             "UnitAttackType": "Area",
             "UnitHealthBarShiftX": 10,
@@ -96,7 +96,7 @@
         },
         {
             "Name": "TankMan",
-            "UnitHealth":1000,
+            "UnitHealth":1500,
             "UnitSpeed":3,
             "UnitRange":65,
             "UnitSize":300,
@@ -122,10 +122,10 @@
             "UnitSize":400,
             "UnitBlindspot":110,
             "UnitPierce":50,
-            "UnitCooldown":45,
+            "UnitCooldown":75,
             "UnitAtkCooldown":5,
-            "UnitPrice":1250,
-            "UnitDamage":300,
+            "UnitPrice":2250,
+            "UnitDamage":150,
             "UnitPause": "False",
             "UnitAttackType": "Area",
             "UnitHealthBarShiftX": -10,
@@ -210,6 +210,22 @@
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": -10,
             "EnemyHealthBarShiftY": 20
+        },
+        {
+            "EnemyHealth":500,
+            "EnemySpeed":3,
+            "EnemyRange":120,
+            "EnemySize":425, 
+            "EnemyBlindspot":150,
+            "EnemyPierce":250,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":10,
+            "EnemyDamage":450,
+            "EnemyPause": "True",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": -10,
+            "EnemyHealthBarShiftY": 20
         }
+
     ]
 }

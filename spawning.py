@@ -25,13 +25,21 @@ def spawnEnemies(screen,FrameRate,Level,Enemies,data,next):
                 match Second%30:
                     case 1|2|4|7|8|9|12|15|16|21|25|27:
                         spawn(0,Enemies,data,next)
-                    case 4|10|12|15|16|21|25:
+                    case 4|10|12|15|16|21|25|27|29:
                         spawn(3,Enemies,data,next)
-                    case 3|12|17|24|29:
+                    case 3|5|8|12|17|20|24|29:
                         spawn(4,Enemies,data,next)
+            case "ruins":
+                match Second%30:
+                    case 1|16:
+                        spawn(5,Enemies,data,next)
+                    case 1|2|4|7|8|9|12|15|16|21|25|27:
+                        spawn(0,Enemies,data,next)
+                    case 2|4|10|12|15|16|21|25|27|29:
+                        spawn(2,Enemies,data,next)
                     
                     
-def spawn(type,Enemies,data,next):
+def spawn(type,Enemies,data,n):
     next = checkNextEnemy(Enemies)
     Enemies[next].EnemyX = WIDTH - 10
     Enemies[next].EnemyType = type
