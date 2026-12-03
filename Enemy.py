@@ -61,10 +61,80 @@ class Enemy:
                 pygame.transform.scale(pygame.image.load('Pig/pigatk20.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),
                 pygame.transform.scale(pygame.image.load('Pig/pigatk01.png').convert_alpha(), (data["Enemy"][1]["EnemySize"], data["Enemy"][1]["EnemySize"])),]
 
-    
-    EnemyWalkAnimations = [DuckWalk,PigWalk]
-    EnemyAtkAnimations = [DuckAtk,PigAtk]
-    EnemyPostAnimations = [DuckPost,PigPost]
+    SwordWalk = [pygame.transform.scale(pygame.image.load('SwordMonkey/sword0.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/sword1.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/sword2.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/sword3.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/sword4.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/sword5.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),]
+    SwordAtk = [pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk00.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk01.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk02.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk03.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk04.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk05.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk06.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk07.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk08.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk08.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk08.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk08.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk09.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),]
+    SwordPost = [pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk10.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk11.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk12.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('SwordMonkey/swordatk13.png').convert_alpha(), (data["Enemy"][2]["EnemySize"], data["Enemy"][2]["EnemySize"])),]
+
+
+    WizWalk = [pygame.transform.scale(pygame.image.load('WizardMonkey/wiz0.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wiz1.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wiz2.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wiz3.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wiz4.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wiz5.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),]
+    WizAtk = [pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk00.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk01.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk02.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk03.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk04.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk05.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk06.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk07.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk08.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),]
+    WizPost = [pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk09.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk10.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk11.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk12.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk13.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk14.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk15.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),
+                 pygame.transform.scale(pygame.image.load('WizardMonkey/wizatk16.png').convert_alpha(), (data["Enemy"][3]["EnemySize"], data["Enemy"][3]["EnemySize"])),]
+
+    WitchWalk = [pygame.transform.scale(pygame.image.load('Witch/witch0.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Witch/witch1.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Witch/witch2.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Witch/witch3.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),]
+    WitchAtk = [pygame.transform.scale(pygame.image.load('Witch/witchatk00.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk01.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk02.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk03.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk04.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk05.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk06.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk07.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk08.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk09.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk10.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+               pygame.transform.scale(pygame.image.load('Witch/witchatk11.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),]
+    WitchPost = [pygame.transform.scale(pygame.image.load('Witch/witchatk12.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Witch/witchatk13.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Witch/witchatk14.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Witch/witchatk15.png').convert_alpha(), (data["Enemy"][4]["EnemySize"], data["Enemy"][4]["EnemySize"])),]
+
+
+    EnemyWalkAnimations = [DuckWalk,PigWalk,SwordWalk,WizWalk,WitchWalk]
+    EnemyAtkAnimations = [DuckAtk,PigAtk,SwordAtk,WizAtk,WitchAtk]
+    EnemyPostAnimations = [DuckPost,PigPost,SwordPost,WizPost,WitchPost]
 
     def __init__(self,data):
         self.EnemyX = WIDTH

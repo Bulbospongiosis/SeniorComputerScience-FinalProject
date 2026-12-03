@@ -38,8 +38,8 @@ FrameRate = 60
 
 UnitCount = 50
 UnitBaseHealth = 5000
-ShowFriendlyHP = True
-HPBarsToggle = pygame.Rect(650, 415, 130, 60)
+ShowHP = False
+HPBarsToggle = pygame.Rect(310, 415, 130, 60)
 UnitY = HEIGHT - 275
 Units = []
 for i in range(UnitCount):
@@ -396,7 +396,7 @@ while running:
                     menuType = "Select"
             if menu and menuType == "Settings":
                 if HPBarsToggle.collidepoint(event.pos):
-                    ShowFriendlyHP = not ShowFriendlyHP
+                    ShowHP = not ShowHP
                 if Vol.collidepoint(event.pos):
                     if volume > 0:
                         volume = 0
@@ -455,8 +455,8 @@ while running:
         PlayMusic()
         pygame.mixer.music.unpause()
         Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,Backgrounds[level_index],backgroundshift[level_index])
-        DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowFriendlyHP)
-        DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowFriendlyHP)
+        DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowHP)
+        DrawBaseHealth(screen, UnitBaseHealth, EnemyBaseHealth,ShowHP)
         UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHealth,screen,UnitY)
         Money = EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHealth,Money,screen,EnemyY)
         DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,True,StartButtonSetup)
@@ -487,7 +487,7 @@ while running:
 
     elif menu and menuType == "Settings":
         PlayMusic()
-        settingsappear(screen,volume,select,VolSetup,volsquare,volsquares,backArrow,ShowFriendlyHP)
+        settingsappear(screen,volume,select,VolSetup,volsquare,volsquares,backArrow,ShowHP)
 
 
     keys = pygame.key.get_pressed()

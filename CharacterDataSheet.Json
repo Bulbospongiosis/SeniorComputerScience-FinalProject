@@ -137,7 +137,7 @@
     ],
     "Enemy":[
         {
-            "EnemyHealth":30,
+            "EnemyHealth":100,
             "EnemySpeed":2,
             "EnemyRange":3,
             "EnemySize":50, 
@@ -152,7 +152,7 @@
             "EnemyHealthBarShiftY": -10
         },
         {
-            "EnemyHealth":200,
+            "EnemyHealth":1000,
             "EnemySpeed":4,
             "EnemyRange":15,
             "EnemySize":100, 
@@ -165,6 +165,51 @@
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": 0,
             "EnemyHealthBarShiftY": -10
+        },
+        {
+            "EnemyHealth":500,
+            "EnemySpeed":3,
+            "EnemyRange":35,
+            "EnemySize":100, 
+            "EnemyBlindspot":0,
+            "EnemyPierce":10,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":1,
+            "EnemyDamage":35,
+            "EnemyPause": "False",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": -10,
+            "EnemyHealthBarShiftY": 20
+        },
+        {
+            "EnemyHealth":300,
+            "EnemySpeed":3,
+            "EnemyRange":105,
+            "EnemySize":200, 
+            "EnemyBlindspot":0,
+            "EnemyPierce":25,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":3,
+            "EnemyDamage":150,
+            "EnemyPause": "False",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": -10,
+            "EnemyHealthBarShiftY": 20
+        },
+        {
+            "EnemyHealth":200,
+            "EnemySpeed":7,
+            "EnemyRange":65,
+            "EnemySize":200, 
+            "EnemyBlindspot":0,
+            "EnemyPierce":55,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":7,
+            "EnemyDamage":250,
+            "EnemyPause": "True",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": -10,
+            "EnemyHealthBarShiftY": 20
         }
     ]
 }

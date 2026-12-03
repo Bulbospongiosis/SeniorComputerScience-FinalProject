@@ -19,7 +19,7 @@ mini_font = pygame.font.Font("Fonts/MinecraftTen-VGORe.ttf", 20)
 
 
 
-def settingsappear(screen,volume,bg,volsetup,volsquare,volsquares,backArrow,ShowFriendlyHP):
+def settingsappear(screen,volume,bg,volsetup,volsquare,volsquares,backArrow,ShowHP):
     screen.blit(bg,(0,0))
     title = TITLE_FONT2.render("BATTLE KATS SETTINGS", True, BLACK)
     screen.blit(title, title.get_rect(center=(WIDTH // 2, 100)))
@@ -28,21 +28,21 @@ def settingsappear(screen,volume,bg,volsetup,volsquare,volsquares,backArrow,Show
     screen.blit(volsetup,(150,300))
 
     # Friendly HP Bar Toggle
-    hp_title = HEADING_FONT.render("Friendly HP Bars", True, BLACK)
-    screen.blit(hp_title, hp_title.get_rect(center=(450, 445)))
+    hp_title = HEADING_FONT.render("HP Bars", True, BLACK)
+    screen.blit(hp_title, hp_title.get_rect(center=(205, 445)))
 
-    toggle_rect = pygame.Rect(650, 415, 130, 60)
+    toggle_rect = pygame.Rect(310, 415, 130, 60)
 
     pygame.draw.rect(screen, BLACK, toggle_rect)
 
     pygame.draw.rect(
         screen,
-        (30, 220, 30) if ShowFriendlyHP else (200, 50, 50),
+        (30, 220, 30) if ShowHP else (200, 50, 50),
         toggle_rect.inflate(-5, -5)
     )
 
     toggle_text = START_FONT.render(
-        "ON" if ShowFriendlyHP else "OFF",
+        "ON" if ShowHP else "OFF",
         True,
         BLACK
     )

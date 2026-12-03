@@ -14,15 +14,29 @@ def spawnEnemies(screen,FrameRate,Level,Enemies,data,next):
         match Level:
             #Level Day
             case "day":
-                match Second:
-                    case 2:
+                match Second%30:
+                    case 1|2|4|7|8|9|12|15|16|21|25|27:
                         spawn(0,Enemies,data,next)
-                    case 5:
+                    case 4|10|12|15|16|21|25:
                         spawn(1,Enemies,data,next)
+                    case 5|12|15|17|24|29:
+                        spawn(2,Enemies,data,next)
+            case "night":
+                match Second%30:
+                    case 1|2|4|7|8|9|12|15|16|21|25|27:
+                        spawn(0,Enemies,data,next)
+                    case 4|10|12|15|16|21|25:
+                        spawn(3,Enemies,data,next)
+                    case 3|12|17|24|29:
+                        spawn(4,Enemies,data,next)
+                    
+                    
 def spawn(type,Enemies,data,next):
+    next = checkNextEnemy(Enemies)
     Enemies[next].EnemyX = WIDTH - 10
     Enemies[next].EnemyType = type
     Enemies[next].EnemyHealth = data["Enemy"][Enemies[next].EnemyType]["EnemyHealth"]
+    Enemies[next].spawn()
 def checkNextEnemy(Enemies):
     for i in range(len(Enemies)):
         if Enemies[i].EnemyX > WIDTH - 10:
