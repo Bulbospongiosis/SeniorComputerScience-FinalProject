@@ -219,10 +219,33 @@ class Unit:
                 pygame.transform.scale(pygame.image.load('Fish/fishatk33.png').convert_alpha(), (data["Units"][6]["UnitSize"], data["Units"][6]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Fish/fishatk34.png').convert_alpha(), (data["Units"][6]["UnitSize"], data["Units"][6]["UnitSize"])),]
     
+    RocketWalk = [pygame.transform.scale(pygame.image.load('Rocket/rocket0.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocket1.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocket2.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),]
+                        
+    RocketAtk = [
+                 pygame.transform.scale(pygame.image.load('Rocket/rocketatk01.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                ]
+    RocketPost = [pygame.transform.scale(pygame.image.load('Rocket/rocketatk02.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk03.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk04.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk05.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk06.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk07.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk08.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk09.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk10.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk11.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk12.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk13.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk14.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk15.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
+                  pygame.transform.scale(pygame.image.load('Rocket/rocketatk16.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),]
 
-    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk]
-    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk]
-    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost]
+    
+    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk]
+    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk]
+    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost]
 
     def __init__(self,data):
         self.UnitX = 0

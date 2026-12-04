@@ -13,7 +13,8 @@
             "UnitPrice":0,
             "UnitDamage":0,
             "UnitPause": "True",
-            "UnitAttackType": "Single"
+            "UnitAttackType": "Single",
+            "Suicide":"True"
            
 
         },
@@ -32,7 +33,8 @@
             "UnitPause": "False",
             "UnitAttackType": "Single",
             "UnitHealthBarShiftX": 5,
-            "UnitHealthBarShiftY": -10
+            "UnitHealthBarShiftY": -10,
+            "Suicide": "False"
            
 
         },
@@ -51,7 +53,8 @@
             "UnitPause": "False",
             "UnitAttackType": "Area",
             "UnitHealthBarShiftX": -5,
-            "UnitHealthBarShiftY": -10
+            "UnitHealthBarShiftY": -10,
+            "Suicide": "False"
            
 
         },
@@ -70,7 +73,8 @@
             "UnitPause": "True",
             "UnitAttackType": "Single",
             "UnitHealthBarShiftX": 10,
-            "UnitHealthBarShiftY": 20
+            "UnitHealthBarShiftY": 20,
+            "Suicide": "False"
            
 
         }
@@ -90,7 +94,8 @@
             "UnitPause": "False",
             "UnitAttackType": "Area",
             "UnitHealthBarShiftX": 10,
-            "UnitHealthBarShiftY": 0
+            "UnitHealthBarShiftY": 0,
+            "Suicide": "False"
            
 
         },
@@ -109,7 +114,8 @@
             "UnitPause": "False",
             "UnitAttackType": "Area",
             "UnitHealthBarShiftX": 0,
-            "UnitHealthBarShiftY": 135
+            "UnitHealthBarShiftY": 135,
+            "Suicide": "False"
            
 
         }
@@ -129,7 +135,28 @@
             "UnitPause": "False",
             "UnitAttackType": "Area",
             "UnitHealthBarShiftX": -10,
-            "UnitHealthBarShiftY": 225
+            "UnitHealthBarShiftY": 225,
+            "Suicide": "False"
+           
+
+        },
+        {
+            "Name": "Rocket",
+            "UnitHealth":99999999999999,
+            "UnitSpeed":16,
+            "UnitRange":110,
+            "UnitSize":450,
+            "UnitBlindspot":0,
+            "UnitPierce":220,
+            "UnitCooldown":45,
+            "UnitAtkCooldown":10,
+            "UnitPrice":750,
+            "UnitDamage":500,
+            "UnitPause": "False",
+            "UnitAttackType": "Area",
+            "UnitHealthBarShiftX": -10,
+            "UnitHealthBarShiftY": 225,
+            "Suicide": "True"
            
 
         }
@@ -149,7 +176,8 @@
             "EnemyPause": "False",
             "EnemyAttackType": "Single",
             "EnemyHealthBarShiftX": 0,
-            "EnemyHealthBarShiftY": -10
+            "EnemyHealthBarShiftY": -10,
+            "Suicide": "False"
         },
         {
             "EnemyHealth":1000,
@@ -164,7 +192,8 @@
             "EnemyPause": "False",
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": 0,
-            "EnemyHealthBarShiftY": -10
+            "EnemyHealthBarShiftY": -10,
+            "Suicide": "False"
         },
         {
             "EnemyHealth":500,
@@ -179,7 +208,8 @@
             "EnemyPause": "False",
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": -10,
-            "EnemyHealthBarShiftY": 20
+            "EnemyHealthBarShiftY": 20,
+            "Suicide": "False"
         },
         {
             "EnemyHealth":300,
@@ -194,7 +224,8 @@
             "EnemyPause": "False",
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": -10,
-            "EnemyHealthBarShiftY": 20
+            "EnemyHealthBarShiftY": 20,
+            "Suicide": "False"
         },
         {
             "EnemyHealth":200,
@@ -209,7 +240,8 @@
             "EnemyPause": "True",
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": -10,
-            "EnemyHealthBarShiftY": 20
+            "EnemyHealthBarShiftY": 20,
+            "Suicide": "False"
         },
         {
             "EnemyHealth":500,
@@ -224,7 +256,8 @@
             "EnemyPause": "True",
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": -10,
-            "EnemyHealthBarShiftY": 20
+            "EnemyHealthBarShiftY": 20,
+            "Suicide": "False"
         }
 
     ]

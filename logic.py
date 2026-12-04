@@ -60,18 +60,27 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
                                         
                 else:
                     if Units[i].UnitPostAnimation >= max_post_ticks - 1:
-                        Units[i].UnitAtkAnimation = 0
-                        screen.blit(Units[i].drawStand(),unitSize)
-                        Units[i].UnitAttacking = False
+                        if data["Units"][Units[i].UnitType]["Suicide"] == "True":
+                            Units[i].UnitHealth = 0
+                            Units[i].UnitAttacking = False
+                        else:
+                            Units[i].UnitAtkAnimation = 0
+                            screen.blit(Units[i].drawStand(),unitSize)
+                            Units[i].UnitAttacking = False
                     else:
                         screen.blit(Units[i].drawPost(),unitSize)
                         Units[i].UnitPostAnimation += 1
 
         else:
             if Units[i].UnitPostAnimation >= max_post_ticks - 1:
-                Units[i].UnitAtkAnimation = 0
-                screen.blit(Units[i].drawStand(),unitSize)
-                Units[i].UnitAttacking = False
+                if data["Units"][Units[i].UnitType]["Suicide"] == "True":
+                    Units[i].UnitHealth = 0
+                    Units[i].UnitAttacking = False
+                else:
+                    Units[i].UnitAtkAnimation = 0
+                    screen.blit(Units[i].drawStand(),unitSize)
+                    Units[i].UnitAttacking = False
+                
             else:
                 screen.blit(Units[i].drawPost(),unitSize)
                 Units[i].UnitPostAnimation += 1
@@ -142,18 +151,26 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
 
                 else:
                     if Enemies[i].EnemyPostAnimation >= max_post_ticks - 1:
-                        Enemies[i].EnemyAtkAnimation = 0
-                        screen.blit(Enemies[i].drawStand(),enemySize)
-                        Enemies[i].EnemyAttacking = False
+                        if data["Enemy"][Enemies[i].EnemyType]["Suicide"] == "True":
+                            Enemies[i].EnemyHealth = 0
+                            Enemies[i].EnemyAttacking = False
+                        else:
+                            Enemies[i].EnemyAtkAnimation = 0
+                            screen.blit(Enemies[i].drawStand(), enemySize)
+                            Enemies[i].EnemyAttacking = False
                     else:
                         screen.blit(Enemies[i].drawPost(),enemySize)
                         Enemies[i].EnemyPostAnimation += 1
 
         else:
             if Enemies[i].EnemyPostAnimation >= max_post_ticks - 1:
-                Enemies[i].EnemyAtkAnimation = 0
-                screen.blit(Enemies[i].drawStand(),enemySize)
-                Enemies[i].EnemyAttacking = False
+                if data["Enemy"][Enemies[i].EnemyType]["Suicide"] == "True":
+                    Enemies[i].EnemyHealth = 0
+                    Enemies[i].EnemyAttacking = False
+                else:
+                    Enemies[i].EnemyAtkAnimation = 0
+                    screen.blit(Enemies[i].drawStand(), enemySize)
+                    Enemies[i].EnemyAttacking = False
             else:
                 screen.blit(Enemies[i].drawPost(),enemySize)
                 Enemies[i].EnemyPostAnimation += 1
