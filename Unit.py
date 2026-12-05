@@ -258,6 +258,7 @@ class Unit:
         self.FrameRate = 60
         self.Range = data["Units"][self.UnitType]["UnitRange"] + random.randint(-2, 2)
         self.UnitAttacking = False
+        self.UnitPostAnimating = False
 
     def drawWalk(self):
         frame_idx = int(self.UnitAnimation * 12 / self.FrameRate) % len(self.WalkAnimations[self.UnitType])
@@ -279,3 +280,8 @@ class Unit:
     def spawn(self):
         self.Range = data["Units"][self.UnitType]["UnitRange"] + random.randint(-2, 2)
         self.UnitAttacking = False
+        self.UnitAnimation = 0
+        self.UnitAtkAnimation = 0
+        self.UnitPostAnimation = 99999999
+        self.UnitCooldown = 0
+        self.UnitPostAnimating = False

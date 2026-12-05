@@ -184,6 +184,7 @@ class Enemy:
         self.FrameRate = 60
         self.Range = data["Enemy"][self.EnemyType]["EnemyRange"] + random.randint(-2, 2)
         self.EnemyAttacking = False
+        self.EnemyPostAnimating = False
 
     def drawWalk(self):
         frame_idx = int(self.EnemyAnimation * 12 / self.FrameRate) % len(self.EnemyWalkAnimations[self.EnemyType])
@@ -205,3 +206,8 @@ class Enemy:
     def spawn(self):
         self.Range = data["Enemy"][self.EnemyType]["EnemyRange"] + random.randint(-2, 2)
         self.EnemyAttacking = False
+        self.EnemyAnimation = 0
+        self.EnemyAtkAnimation = 0
+        self.EnemyPostAnimation = 99999999
+        self.EnemyCooldown = 0
+        self.EnemyPostAnimating = False

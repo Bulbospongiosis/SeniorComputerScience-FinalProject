@@ -12,6 +12,26 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
             Units[i].UnitX = 0
             Units[i].UnitType = 0
             Units[i].spawn()
+        # Handle post-attack animation
+        if Units[i].UnitPostAnimating:
+
+            if Units[i].UnitPostAnimation < max_post_ticks - 1:
+                screen.blit(Units[i].drawPost(), unitSize)
+                Units[i].UnitPostAnimation += 1
+
+            else:
+                # Post animation has finished
+                Units[i].UnitPostAnimating = False
+                Units[i].UnitAttacking = False
+                Units[i].UnitAtkAnimation = 0
+
+                if data["Units"][Units[i].UnitType]["Suicide"] == "True":
+                    Units[i].UnitHealth = 0
+                    continue
+
+                screen.blit(Units[i].drawStand(), unitSize)
+
+            continue
         if Units[i].UnitCooldown >= 0:
             Units[i].UnitCooldown -= 1
         if (Units[i].UnitCooldown <= 0 and data["Units"][Units[i].UnitType]["UnitPause"] == "True") or (data["Units"][Units[i].UnitType]["UnitPause"] == "False" and Units[i].UnitPostAnimation >= max_post_ticks - 1):
@@ -31,10 +51,11 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
                     ticks_per_frame = max(1, FrameRate // 12)
                     max_atk_ticks = len(Units[i].AtkAnimations[Units[i].UnitType]) * ticks_per_frame
                     if Units[i].UnitAtkAnimation >= max_atk_ticks - 1:
-                        Units[i].UnitCooldown = data["Units"][Units[i].UnitType]["UnitAtkCooldown"]*FrameRate
+                        Units[i].UnitCooldown = data["Units"][Units[i].UnitType]["UnitAtkCooldown"] * FrameRate
                         Units[i].UnitAtkAnimation = 0
                         Units[i].UnitPostAnimation = 0
-                        screen.blit(Units[i].drawPost(),unitSize)
+                        Units[i].UnitPostAnimating = True
+                        screen.blit(Units[i].drawPost(), unitSize)
                                         
 
                         if data["Units"][Units[i].UnitType]["UnitAttackType"] == "Area":
@@ -100,7 +121,26 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
             Enemies[i].EnemyType = 0
             Enemies[i].spawn()
 
+        # Handle enemy post-attack animation
+        if Enemies[i].EnemyPostAnimating:
 
+            if Enemies[i].EnemyPostAnimation < max_post_ticks - 1:
+                screen.blit(Enemies[i].drawPost(), enemySize)
+                Enemies[i].EnemyPostAnimation += 1
+
+            else:
+                # Post animation has finished
+                Enemies[i].EnemyPostAnimating = False
+                Enemies[i].EnemyAttacking = False
+                Enemies[i].EnemyAtkAnimation = 0
+
+                if data["Enemy"][Enemies[i].EnemyType]["Suicide"] == "True":
+                    Enemies[i].EnemyHealth = 0
+                    continue
+
+                screen.blit(Enemies[i].drawStand(), enemySize)
+
+            continue
         if Enemies[i].EnemyCooldown >= 0:
             Enemies[i].EnemyCooldown -= 1
 
@@ -121,10 +161,11 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
                     max_atk_ticks = len(Enemies[i].EnemyAtkAnimations[Enemies[i].EnemyType]) * ticks_per_frame
 
                     if Enemies[i].EnemyAtkAnimation >= max_atk_ticks - 1:
-                        Enemies[i].EnemyCooldown = data["Enemy"][Enemies[i].EnemyType]["EnemyAtkCooldown"]*FrameRate
+                        Enemies[i].EnemyCooldown = data["Enemy"][Enemies[i].EnemyType]["EnemyAtkCooldown"] * FrameRate
                         Enemies[i].EnemyAtkAnimation = 0
                         Enemies[i].EnemyPostAnimation = 0
-                        screen.blit(Enemies[i].drawPost(),enemySize)
+                        Enemies[i].EnemyPostAnimating = True
+                        screen.blit(Enemies[i].drawPost(), enemySize)
 
                         if data["Enemy"][Enemies[i].EnemyType]["EnemyAttackType"] == "Area":
                             if Enemies[i].EnemyX - 120 <= Enemies[i].Range:
