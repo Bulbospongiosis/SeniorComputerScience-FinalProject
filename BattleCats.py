@@ -329,9 +329,21 @@ def StatReset():
     NextAvailableUnit = 0
     NextAvailableEnemy = 0
 
-    
+def sortUnitCost():
+    global data, sortedIndeces
 
+    sortedIndeces = [0]
 
+    for i in range(1, len(data["Units"])):
+        currentIndex = i
+        currentPrice = data["Units"][currentIndex]["UnitPrice"]
+
+        j = len(sortedIndeces) - 1
+
+        while j >= 0 and data["Units"][sortedIndeces[j]]["UnitPrice"] > currentPrice:
+            j -= 1
+
+        sortedIndeces.insert(j + 1, currentIndex)
 
 StatReset()
 menu = True
@@ -353,8 +365,11 @@ voldown = pygame.Rect(250,300,60,60)
 volup = pygame.Rect(820,300,60,60)
 volsquares = [(320,300,40,60),(370,300,40,60),(420,300,40,60),(470,300,40,60),(520,300,40,60),(570,300,40,60),(620,300,40,60),(670,300,40,60),(720,300,40,60),(770,300,40,60)]
 SettingsBack = pygame.Rect(1100,600,100,100)
+sortedIndeces = [0] * len(data)
+sortUnitCost()
+
 while running:
-    displayUnit = pygame.transform.scale(UnitButtonSetup[input_index],(300,200))
+    displayUnit = pygame.transform.scale(UnitButtonSetup[sortedIndeces[input_index]],(300,200))
     displayButton = displayUnit.get_rect(topleft=((WIDTH/2)-150,200))
     displayBackground = pygame.transform.scale(BackgroundPlaceholders[level_index],(300,200))
     displayBGButton = displayBackground.get_rect(topleft=((WIDTH/2)-150,300))
@@ -375,10 +390,10 @@ while running:
                     if input_index > 1:
                         input_index -= 1
                 if rightArrow2.collidepoint(event.pos):
-                    if input_index < len(UnitButtonSetup) - 2:
+                    if input_index < len(data["Units"])-1:
                         input_index += 1
                 if displayButton.collidepoint(event.pos):
-                    nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,input_index)
+                    nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,sortedIndeces[input_index])
             if menu and menuType == "Main":
                 if LevelSelect.collidepoint(event.pos):
                     menuType = "LevelSelect"
@@ -432,11 +447,11 @@ while running:
                     input_index -= 1
                 print("shift left")
             if event.key == pygame.K_RIGHT and menu and menuType == "Select":
-                if input_index < len(UnitButtonSetup) - 2:
+                if input_index < len(data["Units"])-1:
                     input_index += 1
                 print(input_index)
             if event.key == pygame.K_SPACE and menu and menuType == "Select":
-                nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,input_index)
+                nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,sortedIndeces[input_index])
             
             
             if event.key == pygame.K_LEFT and menu and menuType == "LevelSelect":
