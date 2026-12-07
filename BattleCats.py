@@ -105,7 +105,7 @@ UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').
                    pygame.transform.scale(pygame.image.load('__Pngs__/TankmanButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/FishButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/RocketButton.png').convert_alpha(), (150, 100)),
-                   pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (150, 100)),
+                   pygame.transform.scale(pygame.image.load('__Pngs__/TitanButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (150, 100)),
 
 
@@ -334,8 +334,8 @@ def sortUnitCost():
 
     sortedIndeces = [0]
 
-    for i in range(1, len(data["Units"])):
-        currentIndex = i
+    for currentIndex in range(1, len(data["Units"])):
+        
         currentPrice = data["Units"][currentIndex]["UnitPrice"]
 
         j = len(sortedIndeces) - 1

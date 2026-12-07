@@ -16,6 +16,7 @@ WIDTH,HEIGHT = 1250,750
 
 def Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,bg,shift):
     screen.fill(WHITE)
+    screen.blit(bg, (0,0))
     screen.blit(bg, (0,shift))
     screen.blit(DogHouse, (1010,103))
     rect_surface = pygame.Surface((WIDTH, 100), pygame.SRCALPHA)

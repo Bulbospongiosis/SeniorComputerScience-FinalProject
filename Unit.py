@@ -242,10 +242,89 @@ class Unit:
                   pygame.transform.scale(pygame.image.load('Rocket/rocketatk15.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),
                   pygame.transform.scale(pygame.image.load('Rocket/rocketatk16.png').convert_alpha(), (data["Units"][7]["UnitSize"], data["Units"][7]["UnitSize"])),]
 
+    TitanWalk = [
+                pygame.transform.scale(pygame.image.load('Titan/titan0.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titan1.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titan2.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titan3.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titan4.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                ]
+    TitanAtk = [
+                pygame.transform.scale(pygame.image.load('Titan/titanatk00.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk01.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk02.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk03.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk04.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk05.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk06.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk07.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk08.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk09.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk10.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk11.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk12.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk13.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk14.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk15.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk16.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk17.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk18.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk19.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk20.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk21.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk22.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk23.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk24.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk25.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk26.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk27.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk28.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk29.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk30.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk31.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk32.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk33.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk34.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk35.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk36.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk37.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk38.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk39.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk40.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                ]
+    TitanPost = [
+                pygame.transform.scale(pygame.image.load('Titan/titanatk41.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk42.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk43.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk44.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk45.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk46.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk47.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk48.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk49.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk50.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk51.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk52.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk53.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk54.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk55.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk56.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk57.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk58.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk59.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk60.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk61.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk62.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk63.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk64.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk65.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                ]
     
-    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk]
-    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk]
-    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost]
+
+    
+    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk,TitanWalk]
+    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk,TitanAtk]
+    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost,TitanPost]
 
     def __init__(self,data):
         self.UnitX = 0

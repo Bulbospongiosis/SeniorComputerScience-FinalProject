@@ -159,6 +159,26 @@
             "Suicide": "True"
            
 
+        },
+        {
+            "Name": "Titan",
+            "UnitHealth":10000,
+            "UnitSpeed":2,
+            "UnitRange":450,
+            "UnitSize":750,
+            "UnitBlindspot":325,
+            "UnitPierce":200,
+            "UnitCooldown":120,
+            "UnitAtkCooldown":10,
+            "UnitPrice":5000,
+            "UnitDamage":500,
+            "UnitPause": "False",
+            "UnitAttackType": "Area",
+            "UnitHealthBarShiftX": -10,
+            "UnitHealthBarShiftY": 225,
+            "Suicide": "False"
+           
+
         }
 
     ],
