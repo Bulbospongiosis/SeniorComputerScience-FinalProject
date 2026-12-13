@@ -289,10 +289,11 @@ class Unit:
                 pygame.transform.scale(pygame.image.load('Titan/titanatk36.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Titan/titanatk37.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Titan/titanatk38.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
-                pygame.transform.scale(pygame.image.load('Titan/titanatk39.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
-                pygame.transform.scale(pygame.image.load('Titan/titanatk40.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                
                 ]
     TitanPost = [
+                pygame.transform.scale(pygame.image.load('Titan/titanatk39.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Titan/titanatk40.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Titan/titanatk41.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Titan/titanatk42.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Titan/titanatk43.png').convert_alpha(), (data["Units"][8]["UnitSize"], data["Units"][8]["UnitSize"])),

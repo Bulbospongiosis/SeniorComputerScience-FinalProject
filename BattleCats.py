@@ -345,6 +345,12 @@ def sortUnitCost():
 
         sortedIndeces.insert(j + 1, currentIndex)
 
+def alreadySelected(potentialUnit):
+    for i in range(10):
+        if AssignedButtonTypes[i] == potentialUnit:
+            return True
+    return False
+
 StatReset()
 menu = True
 menuType = "Main"
@@ -392,7 +398,7 @@ while running:
                 if rightArrow2.collidepoint(event.pos):
                     if input_index < len(data["Units"])-1:
                         input_index += 1
-                if displayButton.collidepoint(event.pos):
+                if displayButton.collidepoint(event.pos) and not alreadySelected(sortedIndeces[input_index]):
                     nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,sortedIndeces[input_index])
             if menu and menuType == "Main":
                 if LevelSelect.collidepoint(event.pos):
@@ -450,7 +456,7 @@ while running:
                 if input_index < len(data["Units"])-1:
                     input_index += 1
                 print(input_index)
-            if event.key == pygame.K_SPACE and menu and menuType == "Select":
+            if event.key == pygame.K_SPACE and menu and menuType == "Select" and not alreadySelected(sortedIndeces[input_index]):
                 nextAvailableButton = ApplyInput(nextAvailableButton,AssignedButtonTypes,sortedIndeces[input_index])
             
             
