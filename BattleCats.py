@@ -106,7 +106,7 @@ UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').
                    pygame.transform.scale(pygame.image.load('__Pngs__/FishButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/RocketButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/TitanButton.png').convert_alpha(), (150, 100)),
-                   pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (150, 100)),
+                   pygame.transform.scale(pygame.image.load('__Pngs__/PawnButton.png').convert_alpha(), (150, 100)),
 
 
 

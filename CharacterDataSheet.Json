@@ -179,6 +179,26 @@
             "Suicide": "False"
            
 
+        },
+        {
+            "Name": "Pawn",
+            "UnitHealth":100,
+            "UnitSpeed":0.5,
+            "UnitRange":15,
+            "UnitSize":75,
+            "UnitBlindspot":10,
+            "UnitPierce":25,
+            "UnitCooldown":3,
+            "UnitAtkCooldown":4,
+            "UnitPrice":100,
+            "UnitDamage":25,
+            "UnitPause": "True",
+            "UnitAttackType": "Single",
+            "UnitHealthBarShiftX": -5,
+            "UnitHealthBarShiftY": -10,
+            "Suicide": "False"
+           
+
         }
 
     ],

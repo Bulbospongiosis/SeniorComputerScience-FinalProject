@@ -322,10 +322,27 @@ class Unit:
                 ]
     
 
+    PawnWalk = [pygame.transform.scale(pygame.image.load('Pawn/pawn0.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),]
+    PawnAtk = [pygame.transform.scale(pygame.image.load('Pawn/pawnatk00.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk01.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk02.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk03.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk04.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk05.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk06.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk07.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk08.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk09.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Pawn/pawnatk10.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),]
+    PawnPost = [pygame.transform.scale(pygame.image.load('Pawn/pawnatk11.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Pawn/pawnatk12.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Pawn/pawnatk13.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Pawn/pawnatk14.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Pawn/pawnatk15.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),]
     
-    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk,TitanWalk]
-    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk,TitanAtk]
-    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost,TitanPost]
+    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk,TitanWalk,PawnWalk]
+    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk,TitanAtk,PawnAtk]
+    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost,TitanPost,PawnPost]
 
     def __init__(self,data):
         self.UnitX = 0
