@@ -339,10 +339,33 @@ class Unit:
                 pygame.transform.scale(pygame.image.load('Pawn/pawnatk13.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Pawn/pawnatk14.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),
                 pygame.transform.scale(pygame.image.load('Pawn/pawnatk15.png').convert_alpha(), (data["Units"][9]["UnitSize"], data["Units"][9]["UnitSize"])),]
-    
-    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk,TitanWalk,PawnWalk]
-    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk,TitanAtk,PawnAtk]
-    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost,TitanPost,PawnPost]
+
+
+    TungWalk = [pygame.transform.scale(pygame.image.load('Tung/tung00.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung01.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung02.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung03.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung04.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung05.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung06.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung07.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung08.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung09.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung10.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung11.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung12.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung13.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung14.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tung15.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),]
+    TungAtk = [pygame.transform.scale(pygame.image.load('Tung/tungatk0.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Tung/tungatk1.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+               pygame.transform.scale(pygame.image.load('Tung/tungatk2.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),]
+    TungPost = [pygame.transform.scale(pygame.image.load('Tung/tungatk3.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tungatk4.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),
+                pygame.transform.scale(pygame.image.load('Tung/tungatk5.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"])),]
+    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk,TitanWalk,PawnWalk,TungWalk]
+    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk,TitanAtk,PawnAtk,TungAtk]
+    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost,TitanPost,PawnPost,TungPost]
 
     def __init__(self,data):
         self.UnitX = 0

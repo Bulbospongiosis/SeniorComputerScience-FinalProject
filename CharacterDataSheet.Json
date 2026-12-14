@@ -182,7 +182,7 @@
         },
         {
             "Name": "Pawn",
-            "UnitHealth":100,
+            "UnitHealth":150,
             "UnitSpeed":0.5,
             "UnitRange":15,
             "UnitSize":75,
@@ -194,6 +194,26 @@
             "UnitDamage":25,
             "UnitPause": "True",
             "UnitAttackType": "Single",
+            "UnitHealthBarShiftX": -5,
+            "UnitHealthBarShiftY": -10,
+            "Suicide": "False"
+           
+
+        },
+        {
+            "Name": "Tung",
+            "UnitHealth":200,
+            "UnitSpeed":8,
+            "UnitRange":50,
+            "UnitSize":150,
+            "UnitBlindspot":0,
+            "UnitPierce":5,
+            "UnitCooldown":15,
+            "UnitAtkCooldown":0,
+            "UnitPrice":670,
+            "UnitDamage":45,
+            "UnitPause": "False",
+            "UnitAttackType": "Area",
             "UnitHealthBarShiftX": -5,
             "UnitHealthBarShiftY": -10,
             "Suicide": "False"
