@@ -202,7 +202,7 @@
         },
         {
             "Name": "Tung",
-            "UnitHealth":200,
+            "UnitHealth":100,
             "UnitSpeed":8,
             "UnitRange":50,
             "UnitSize":150,
@@ -211,7 +211,7 @@
             "UnitCooldown":15,
             "UnitAtkCooldown":0,
             "UnitPrice":670,
-            "UnitDamage":45,
+            "UnitDamage":25,
             "UnitPause": "False",
             "UnitAttackType": "Area",
             "UnitHealthBarShiftX": -5,
@@ -224,6 +224,7 @@
     ],
     "Enemy":[
         {
+            "Name": "Duck",
             "EnemyHealth":100,
             "EnemySpeed":2,
             "EnemyRange":3,
@@ -240,6 +241,7 @@
             "Suicide": "False"
         },
         {
+            "Name": "Pig",
             "EnemyHealth":1000,
             "EnemySpeed":4,
             "EnemyRange":15,
@@ -256,6 +258,7 @@
             "Suicide": "False"
         },
         {
+            "Name": "Sword",
             "EnemyHealth":500,
             "EnemySpeed":3,
             "EnemyRange":35,
@@ -272,6 +275,7 @@
             "Suicide": "False"
         },
         {
+            "Name": "Wizard",
             "EnemyHealth":300,
             "EnemySpeed":3,
             "EnemyRange":105,
@@ -288,6 +292,7 @@
             "Suicide": "False"
         },
         {
+            "Name": "Witch",
             "EnemyHealth":200,
             "EnemySpeed":7,
             "EnemyRange":65,
@@ -304,6 +309,7 @@
             "Suicide": "False"
         },
         {
+            "Name": "Earth Bender",
             "EnemyHealth":500,
             "EnemySpeed":3,
             "EnemyRange":120,
@@ -313,6 +319,23 @@
             "EnemyCooldown":3,
             "EnemyAtkCooldown":10,
             "EnemyDamage":450,
+            "EnemyPause": "True",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": -10,
+            "EnemyHealthBarShiftY": 20,
+            "Suicide": "False"
+        },
+        {
+            "Name": "Dr.Doom",
+            "EnemyHealth":10000,
+            "EnemySpeed":3,
+            "EnemyRange":295,
+            "EnemySize":500, 
+            "EnemyBlindspot":25,
+            "EnemyPierce":150,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":15,
+            "EnemyDamage":750,
             "EnemyPause": "True",
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": -10,
