@@ -1,4 +1,5 @@
-import pygame            
+import pygame    
+from death import Unitdie, Enemydie        
 
 WIDTH,HEIGHT = 1250,750
 
@@ -9,9 +10,12 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
         max_post_ticks = len(Units[i].PostAnimations[Units[i].UnitType]) * ticks_per_frame
                             
         if Units[i].UnitHealth <= 0:
+            if data["Units"][Units[i].UnitType]["Suicide"] == "False" and Units[i].UnitX > 0:
+                Unitdie(Units,i,UnitY)
             Units[i].UnitX = 0
             Units[i].UnitType = 0
             Units[i].spawn()
+            
         # Handle post-attack animation
         if Units[i].UnitPostAnimating:
 
@@ -117,9 +121,12 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
         if Enemies[i].EnemyHealth <= 0:
             if Enemies[i].EnemyX < WIDTH:
                 Money += data["Enemy"][Enemies[i].EnemyType]["EnemyHealth"]
+            if data["Enemy"][Enemies[i].EnemyType]["Suicide"] == "False" and Enemies[i].EnemyX < WIDTH:
+                Enemydie(Enemies,i,EnemyY)
             Enemies[i].EnemyX = WIDTH
             Enemies[i].EnemyType = 0
             Enemies[i].spawn()
+            
 
         # Handle enemy post-attack animation
         if Enemies[i].EnemyPostAnimating:

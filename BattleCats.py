@@ -10,6 +10,7 @@ from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenu
 from Unit import Unit
 from Enemy import Enemy
 from spawning import checkNextEnemy, spawnEnemies 
+from death import updateSpirits
 
 
 with open("CharacterDataSheet.json", "r") as file:
@@ -481,6 +482,7 @@ while running:
         Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,Backgrounds[level_index],backgroundshift[level_index])
         DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowHP)
         DrawBaseHealth(screen, UnitBaseHealth, EnemyBaseHealth,ShowHP)
+        updateSpirits(screen)
         UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHealth,screen,UnitY)
         Money = EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHealth,Money,screen,EnemyY)
         DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,True,StartButtonSetup)
