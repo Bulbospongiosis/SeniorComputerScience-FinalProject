@@ -109,6 +109,7 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
             else:
                 screen.blit(Units[i].drawPost(),unitSize)
                 Units[i].UnitPostAnimation += 1
+    return EnemyBaseHealth
                                     
 
 
@@ -223,7 +224,7 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
                 screen.blit(Enemies[i].drawPost(),enemySize)
                 Enemies[i].EnemyPostAnimation += 1
 
-    return Money
+    return Money, UnitBaseHealth
 
 
 
