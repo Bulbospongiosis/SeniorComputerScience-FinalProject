@@ -6,7 +6,7 @@ import math
 import json
 from logic import UnitOperations, EnemyOperations
 from visuals import Draw, DrawButtons, textplacement, DrawHealth, DrawBaseHealth
-from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart,settingsappear
+from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart,settingsappear,pauseappear
 from Unit import Unit
 from Enemy import Enemy
 from spawning import checkNextEnemy, spawnEnemies 
@@ -98,6 +98,13 @@ Reset = SettingsSetup.get_rect(topleft=(100,450))
 backArrow = pygame.transform.scale(pygame.image.load('__Pngs__/backArrow.png').convert_alpha(), (80, 80))
 VolSetup = pygame.transform.scale(pygame.image.load('__Pngs__/volume.png').convert_alpha(), (75, 60))
 Vol = VolSetup.get_rect(topleft=(100,300))
+GearSetup = pygame.transform.scale(pygame.image.load('__Pngs__/gear.png').convert_alpha(), (150,150))
+Gear = GearSetup.get_rect(center=(WIDTH/2 + 150,500))
+ExitSetup = pygame.transform.scale(pygame.image.load('__Pngs__/exit.png').convert_alpha(), (150*1.25,150))
+Exit = ExitSetup.get_rect(center=(WIDTH/2 - 150,500))
+PauseSetup = pygame.transform.scale(pygame.image.load('__Pngs__/pause.png').convert_alpha(), (50,50))
+Pause = PauseSetup.get_rect(topleft=(15,15))
+
 UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/CatButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/TankButton.png').convert_alpha(), (150, 100)),
@@ -375,6 +382,8 @@ volsquares = [(320,300,40,60),(370,300,40,60),(420,300,40,60),(470,300,40,60),(5
 SettingsBack = pygame.Rect(1100,600,100,100)
 sortedIndeces = [0] * len(data)
 sortUnitCost()
+paused = False
+frozen = None
 
 while running:
     displayUnit = pygame.transform.scale(UnitButtonSetup[sortedIndeces[input_index]],(300,200))
@@ -440,9 +449,36 @@ while running:
                     if temp.collidepoint(event.pos):
                         volsquare = i + 1
                         volume = volsquare/10
-                if SettingsBack.collidepoint(event.pos):
+                if SettingsBack.collidepoint(event.pos) and not paused:
                     menuType = "Main"
-            
+                if SettingsBack.collidepoint(event.pos) and paused:
+                    menuType = "Select"
+                    menu = False
+                    pygame.mixer.music.pause()
+
+            if not menu and paused:
+                if Gear.collidepoint(event.pos):
+                    menuType = "Settings"
+                    menu = True
+                    pygame.mixer.music.unpause()
+                if Exit.collidepoint(event.pos):
+                    StatReset()
+                    menu = True
+                    menuType = "Main"
+                    running = True
+                    musicPlaying = "N/A"
+                    volume = 1
+                    PlayMusic()
+                    nextAvailableButton = 0
+                    input_index = 1
+                    level_index = 0
+                    paused = False
+                    frozen = None
+                    AssignedButtonTypes = [-1] * 10
+            if not menu:
+                if Pause.collidepoint(event.pos):
+                    paused = not paused
+                    frozen = screen.copy()
                     
             else:
                 Button(event.pos,False,-1000)
@@ -471,15 +507,18 @@ while running:
                     level_index += 1
             if event.key == pygame.K_SPACE and menu and menuType == "LevelSelect":
                 Level = ApplyLevel(Level,level_index)
-                menuType = "Select"        
+                menuType = "Select" 
+            if event.key == pygame.K_ESCAPE and not menu:
+                paused = not paused
+                frozen = screen.copy()       
                 
         
 
 
-    if not menu:
+    if not menu and not paused:
         PlayMusic()
         pygame.mixer.music.unpause()
-        Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,Backgrounds[level_index],backgroundshift[level_index])
+        Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,Backgrounds[level_index],backgroundshift[level_index],PauseSetup)
         DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowHP)
         DrawBaseHealth(screen, UnitBaseHealth, EnemyBaseHealth,ShowHP)
         updateSpirits(screen)
@@ -494,7 +533,10 @@ while running:
                 warningFont = pygame.font.SysFont("arial", 25, bold=True)
                 warning = warningFont.render("Unit Limit Reached!", True, RED)
                 screen.blit(warning, warning.get_rect(center=(WIDTH/2, 200)))
-        
+    elif paused and not menu:
+        screen.blit(frozen,(0,0))
+        pauseappear(screen,GearSetup,ExitSetup,PauseSetup)
+        pygame.mixer.music.pause()
 
     elif menu and menuType == "Select":
         PlayMusic()

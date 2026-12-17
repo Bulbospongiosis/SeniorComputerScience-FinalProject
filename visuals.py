@@ -14,7 +14,7 @@ YELLOW = (255, 215, 0)
 
 WIDTH,HEIGHT = 1250,750
 
-def Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,bg,shift):
+def Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,bg,shift,Pause):
     screen.fill(WHITE)
     screen.blit(bg, (0,0))
     screen.blit(bg, (0,shift))
@@ -25,6 +25,7 @@ def Draw(screen,data,Units,Enemies,UnitY,EnemyY,UnitCount,EnemyCount,DogHouse,bg
     pygame.draw.rect(screen,BLACK,(0,UnitY+25,WIDTH,500))
     pygame.draw.rect(screen,WHITE,(935,600,175,90))
     DrawPlaceholders(UnitCount, Units, screen, Enemies, data, EnemyY, EnemyCount, UnitY)
+    screen.blit(Pause,Pause.get_rect(topleft=(15,15)))
 
 
 def DrawBaseHealth(screen, UnitBaseHealth, EnemyBaseHealth,HP):

@@ -18,6 +18,15 @@ START_FONT = pygame.font.Font("Fonts/MinecraftTen-VGORe.ttf", 50)
 mini_font = pygame.font.Font("Fonts/MinecraftTen-VGORe.ttf", 20)
 
 
+def pauseappear(screen,Gear,Exit,Pause):
+    shape_surf = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+    pygame.draw.rect(shape_surf, (0, 0, 0, 128), shape_surf.get_rect())
+    screen.blit(shape_surf, (0, 0))
+    title = TITLE_FONT2.render("PAUSED", True, BLACK)
+    screen.blit(title, title.get_rect(center=(WIDTH // 2, 300)))
+    screen.blit(Gear,Gear.get_rect(center=(WIDTH/2 + 150,500)))
+    screen.blit(Exit,Exit.get_rect(center=(WIDTH/2 - 150,500)))
+    screen.blit(Pause,Pause.get_rect(topleft=(15,15)))
 
 def settingsappear(screen,volume,bg,volsetup,volsquare,volsquares,backArrow,ShowHP):
     screen.blit(bg,(0,0))
