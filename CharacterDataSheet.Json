@@ -341,6 +341,23 @@
             "EnemyHealthBarShiftX": -10,
             "EnemyHealthBarShiftY": 20,
             "Suicide": "False"
+        },
+        {
+            "Name": "Luza",
+            "EnemyHealth":15000,
+            "EnemySpeed":0.5,
+            "EnemyRange":200,
+            "EnemySize":700, 
+            "EnemyBlindspot":0,
+            "EnemyPierce":100,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":10,
+            "EnemyDamage":1000,
+            "EnemyPause": "False",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": -10,
+            "EnemyHealthBarShiftY": 20,
+            "Suicide": "False"
         }
 
     ]

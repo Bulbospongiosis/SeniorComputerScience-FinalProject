@@ -4,12 +4,14 @@ WIDTH,HEIGHT = 1250,750
 Frame = 0
 Second = 0
 
+def resetTime():
+    global Frame, Second
+    Frame = 0
+    Second = 0
+
 def spawnEnemies(screen,FrameRate,Level,Enemies,data,next):
     global Frame, Second
-    Frame += 1
-    if Frame >= FrameRate:
-        Frame = 0
-        Second += 1
+    
     if Frame == 0:
         match Level:
             #Level Day
@@ -37,10 +39,20 @@ def spawnEnemies(screen,FrameRate,Level,Enemies,data,next):
                         spawn(0,Enemies,data,next)
                     case 2|4|10|12|15|16|21|25|27|29:
                         spawn(2,Enemies,data,next)
+            case "luza":
+                match Second:
+                    case 1:
+                        spawn(7,Enemies,data,next)
             case "incursion":
-                match Second%500:
+                match Second:
                     case 1:
                         spawn(6,Enemies,data,next)
+    
+    
+    Frame += 1
+    if Frame >= FrameRate:
+        Frame = 0
+        Second += 1
                     
                     
                     

@@ -9,7 +9,7 @@ from visuals import Draw, DrawButtons, textplacement, DrawHealth, DrawBaseHealth
 from menu import menuappear, ShiftInputLeft, ShiftInputRight,ApplyInput,mainmenuappear,levelselectappear,ApplyLevel,drawtextstart,settingsappear,pauseappear
 from Unit import Unit
 from Enemy import Enemy
-from spawning import checkNextEnemy, spawnEnemies 
+from spawning import checkNextEnemy, spawnEnemies, resetTime
 from death import updateSpirits
 
 
@@ -311,6 +311,7 @@ def PlayMusic():
 
 def StatReset():
     global Cooldown, ButtonError, ErrorCooldown, Money, BaseMoneySpeed, MoneyLimit, JewButtonLevel, NextAvailableUnit, NextAvailableEnemy, UnitBaseHealth, EnemyBaseHealth
+    resetTime()
     for i in range(UnitCount):
         Units[i].UnitX = 0
         Units[i].UnitHealth = 0
