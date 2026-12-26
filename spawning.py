@@ -41,12 +41,16 @@ def spawnEnemies(screen,FrameRate,Level,Enemies,data,next):
                         spawn(2,Enemies,data,next)
             case "luza":
                 match Second:
-                    case 1:
+                    case 0:
                         spawn(7,Enemies,data,next)
             case "incursion":
                 match Second:
                     case 1:
                         spawn(6,Enemies,data,next)
+            case "thirdimpact":
+                match Second:
+                    case 0:
+                        spawn(8,Enemies,data,next)
     
     
     Frame += 1

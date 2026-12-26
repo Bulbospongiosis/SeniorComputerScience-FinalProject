@@ -78,10 +78,20 @@ class Enemy:
 
     LuzaPost = [pygame.transform.scale(pygame.image.load(f'Luza/luzaatk{i:02}.png').convert_alpha(), (data["Enemy"][7]["EnemySize"], data["Enemy"][7]["EnemySize"]))
                 for i in range(31, 51)]
+
+
+    EvaWalk = [pygame.transform.scale(pygame.image.load(f'Eva/eva{i:02}.png').convert_alpha(), (data["Enemy"][8]["EnemySize"], data["Enemy"][8]["EnemySize"]))
+                for i in range(61)]
+
+    EvaAtk = [pygame.transform.scale(pygame.image.load(f'Eva/evaatk{i:02}.png').convert_alpha(), (data["Enemy"][8]["EnemySize"], data["Enemy"][8]["EnemySize"]))
+                for i in range(29)]
+
+    EvaPost = [pygame.transform.scale(pygame.image.load(f'Eva/evaatk{i:02}.png').convert_alpha(), (data["Enemy"][8]["EnemySize"], data["Enemy"][8]["EnemySize"]))
+                for i in range(29, 71)]
     
-    EnemyWalkAnimations = [DuckWalk,PigWalk,SwordWalk,WizWalk,WitchWalk,EarthWalk,DoomWalk,LuzaWalk]
-    EnemyAtkAnimations = [DuckAtk,PigAtk,SwordAtk,WizAtk,WitchAtk,EarthAtk,DoomAtk,LuzaAtk]
-    EnemyPostAnimations = [DuckPost,PigPost,SwordPost,WizPost,WitchPost,EarthPost,DoomPost,LuzaPost]
+    EnemyWalkAnimations = [DuckWalk,PigWalk,SwordWalk,WizWalk,WitchWalk,EarthWalk,DoomWalk,LuzaWalk,EvaWalk]
+    EnemyAtkAnimations = [DuckAtk,PigAtk,SwordAtk,WizAtk,WitchAtk,EarthAtk,DoomAtk,LuzaAtk,EvaAtk]
+    EnemyPostAnimations = [DuckPost,PigPost,SwordPost,WizPost,WitchPost,EarthPost,DoomPost,LuzaPost,EvaPost]
 
     def __init__(self,data):
         self.EnemyX = WIDTH

@@ -96,9 +96,17 @@ class Unit:
                for i in range(3)]
     TungPost = [pygame.transform.scale(pygame.image.load(f'Tung/tungatk{i}.png').convert_alpha(), (data["Units"][10]["UnitSize"], data["Units"][10]["UnitSize"]))
                 for i in range(3, 6)]
-    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk,TitanWalk,PawnWalk,TungWalk]
-    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk,TitanAtk,PawnAtk,TungAtk]
-    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost,TitanPost,PawnPost,TungPost]
+
+    BahaWalk = [pygame.transform.scale(pygame.image.load(f'Baha/baha{i:02}.png').convert_alpha(), (data["Units"][11]["UnitSize"], data["Units"][11]["UnitSize"]))
+                for i in range(30)]
+    BahaAtk = [pygame.transform.scale(pygame.image.load(f'Baha/bahaatk{i:02}.png').convert_alpha(), (data["Units"][11]["UnitSize"], data["Units"][11]["UnitSize"]))
+                for i in range(3)]
+    BahaPost = [pygame.transform.scale(pygame.image.load(f'Baha/bahaatk{i:02}.png').convert_alpha(), (data["Units"][11]["UnitSize"], data["Units"][11]["UnitSize"]))
+                for i in range(3, 47)]
+    
+    WalkAnimations = [JohnWalk,CatWalk,TankWalk,DivaWalk,BombWalk,TankmanWalk,FishWalk,RocketWalk,TitanWalk,PawnWalk,TungWalk,BahaWalk]
+    AtkAnimations = [JohnAtk,CatAtk,TankAtk,DivaAtk,BombAtk,TankmanAtk,FishAtk,RocketAtk,TitanAtk,PawnAtk,TungAtk,BahaAtk]
+    PostAnimations = [JohnPost,CatPost,TankPost,DivaPost,BombPost,TankmanPost,FishPost,RocketPost,TitanPost,PawnPost,TungPost,BahaPost]
 
     def __init__(self,data):
         self.UnitX = 0

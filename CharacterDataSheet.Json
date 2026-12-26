@@ -219,6 +219,26 @@
             "Suicide": "False"
            
 
+        },
+        {
+            "Name": "Bahamut",
+            "UnitHealth":250,
+            "UnitSpeed":12,
+            "UnitRange":15,
+            "UnitSize":250,
+            "UnitBlindspot":0,
+            "UnitPierce":45,
+            "UnitCooldown":60,
+            "UnitAtkCooldown":0,
+            "UnitPrice":3200,
+            "UnitDamage":500,
+            "UnitPause": "False",
+            "UnitAttackType": "Area",
+            "UnitHealthBarShiftX": -5,
+            "UnitHealthBarShiftY": -10,
+            "Suicide": "False"
+           
+
         }
 
     ],
@@ -353,6 +373,23 @@
             "EnemyCooldown":3,
             "EnemyAtkCooldown":10,
             "EnemyDamage":1000,
+            "EnemyPause": "False",
+            "EnemyAttackType": "Area",
+            "EnemyHealthBarShiftX": -10,
+            "EnemyHealthBarShiftY": 20,
+            "Suicide": "False"
+        },
+        {
+            "Name": "Eva",
+            "EnemyHealth":20000,
+            "EnemySpeed":1,
+            "EnemyRange":190,
+            "EnemySize":750, 
+            "EnemyBlindspot":0,
+            "EnemyPierce":10,
+            "EnemyCooldown":3,
+            "EnemyAtkCooldown":9,
+            "EnemyDamage":1500,
             "EnemyPause": "False",
             "EnemyAttackType": "Area",
             "EnemyHealthBarShiftX": -10,

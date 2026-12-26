@@ -116,6 +116,7 @@ UnitButtonSetup = [pygame.transform.scale(pygame.image.load('__Pngs__/cat.png').
                    pygame.transform.scale(pygame.image.load('__Pngs__/TitanButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/PawnButton.png').convert_alpha(), (150, 100)),
                    pygame.transform.scale(pygame.image.load('__Pngs__/TungButton.png').convert_alpha(), (150, 100)),
+                   pygame.transform.scale(pygame.image.load('__Pngs__/BahaButton.png').convert_alpha(), (150, 100)),
 
 
 
@@ -312,6 +313,8 @@ def PlayMusic():
 def StatReset():
     global Cooldown, ButtonError, ErrorCooldown, Money, BaseMoneySpeed, MoneyLimit, JewButtonLevel, NextAvailableUnit, NextAvailableEnemy, UnitBaseHealth, EnemyBaseHealth
     resetTime()
+    EnemyBaseHealth = 5000
+    UnitBaseHealth = 5000
     for i in range(UnitCount):
         Units[i].UnitX = 0
         Units[i].UnitHealth = 0
