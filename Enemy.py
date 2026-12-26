@@ -223,7 +223,19 @@ class Enemy:
                 pygame.transform.scale(pygame.image.load('Doom/doomatk46.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
                 pygame.transform.scale(pygame.image.load('Doom/doomatk47.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
                 pygame.transform.scale(pygame.image.load('Doom/doomatk48.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
-                pygame.transform.scale(pygame.image.load('Doom/doomatk49.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),]
+                pygame.transform.scale(pygame.image.load('Doom/doomatk49.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),
+                pygame.transform.scale(pygame.image.load('Doom/doom0.png').convert_alpha(), (data["Enemy"][6]["EnemySize"], data["Enemy"][6]["EnemySize"])),]
 
     EnemyWalkAnimations = [DuckWalk,PigWalk,SwordWalk,WizWalk,WitchWalk,EarthWalk,DoomWalk]
     EnemyAtkAnimations = [DuckAtk,PigAtk,SwordAtk,WizAtk,WitchAtk,EarthAtk,DoomAtk]

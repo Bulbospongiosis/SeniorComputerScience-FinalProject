@@ -455,7 +455,10 @@ while running:
                     menuType = "Select"
                     menu = False
                     pygame.mixer.music.pause()
-
+       
+            else:
+                Button(event.pos,False,-1000)
+            
             if not menu and paused:
                 if Gear.collidepoint(event.pos):
                     menuType = "Settings"
@@ -479,9 +482,7 @@ while running:
                 if Pause.collidepoint(event.pos):
                     paused = not paused
                     frozen = screen.copy()
-                    
-            else:
-                Button(event.pos,False,-1000)
+             
 
         if event.type == pygame.KEYDOWN:
             if not menu and event.unicode.isdigit():
