@@ -39,7 +39,7 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
         if Units[i].UnitCooldown >= 0:
             Units[i].UnitCooldown -= 1
         if (Units[i].UnitCooldown <= 0 and data["Units"][Units[i].UnitType]["UnitPause"] == "True") or (data["Units"][Units[i].UnitType]["UnitPause"] == "False" and Units[i].UnitPostAnimation >= max_post_ticks - 1):
-            if (Units[i].UnitX + 120 < WIDTH - Units[i].Range and abs(Units[i].UnitX - FrontmostEnemy(Enemies,EnemyCount)) > Units[i].Range) and Units[i].UnitX > 0 and not Units[i].UnitAttacking:
+            if (Units[i].UnitX + 120 < WIDTH - Units[i].Range and abs(Units[i].UnitX - FrontmostEnemy(Enemies,EnemyCount,0,Units[i].UnitX)) > Units[i].Range) and Units[i].UnitX > 0 and not Units[i].UnitAttacking:
 
                 Units[i].UnitX += data["Units"][Units[i].UnitType]["UnitSpeed"]*24/FrameRate
                 Units[i].UnitAtkAnimation = 0
@@ -70,11 +70,11 @@ def UnitOperations(UnitCount,Units,data,FrameRate,EnemyCount,Enemies,EnemyBaseHe
                                     Enemies[j].EnemyHealth -= data["Units"][Units[i].UnitType]["UnitDamage"]
 
                         elif data["Units"][Units[i].UnitType]["UnitAttackType"] == "Single":
-                            if Units[i].UnitX + 120 >= WIDTH - Units[i].Range and FrontmostEnemy(Enemies,EnemyCount) > WIDTH - 120:
+                            if Units[i].UnitX + 120 >= WIDTH - Units[i].Range and FrontmostEnemy(Enemies,EnemyCount,0,Units[i].UnitX) > WIDTH - 120:
                                 EnemyBaseHealth -= data["Units"][Units[i].UnitType]["UnitDamage"]
                             for j in range(EnemyCount):
                                 if Enemies[j].EnemyX <= Units[i].UnitX + Units[i].Range + data["Units"][Units[i].UnitType]["UnitPierce"] and Enemies[j].EnemyX >= Units[i].UnitX + data["Units"][Units[i].UnitType]["UnitBlindspot"]:
-                                    if Enemies[j].EnemyX == FrontmostEnemy(Enemies,EnemyCount):
+                                    if Enemies[j].EnemyX == FrontmostEnemy(Enemies,EnemyCount,data["Units"][Units[i].UnitType]["UnitBlindspot"],Units[i].UnitX):
                                         Enemies[j].EnemyHealth -= data["Units"][Units[i].UnitType]["UnitDamage"]
                                         break
 
@@ -153,7 +153,7 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
             Enemies[i].EnemyCooldown -= 1
 
         if (Enemies[i].EnemyCooldown <= 0 and data["Enemy"][Enemies[i].EnemyType]["EnemyPause"] == "True") or (data["Enemy"][Enemies[i].EnemyType]["EnemyPause"] == "False" and Enemies[i].EnemyPostAnimation >= max_post_ticks - 1):
-            if (Enemies[i].EnemyX - 120 > Enemies[i].Range and abs(Enemies[i].EnemyX - FrontmostUnit(Units,UnitCount)) > Enemies[i].Range) and Enemies[i].EnemyX < WIDTH and not Enemies[i].EnemyAttacking:
+            if (Enemies[i].EnemyX - 120 > Enemies[i].Range and abs(Enemies[i].EnemyX - FrontmostUnit(Units,UnitCount,0,Enemies[i].EnemyX)) > Enemies[i].Range) and Enemies[i].EnemyX < WIDTH and not Enemies[i].EnemyAttacking:
 
                 Enemies[i].EnemyX -= data["Enemy"][Enemies[i].EnemyType]["EnemySpeed"]*24/FrameRate
                 Enemies[i].EnemyAtkAnimation = 0
@@ -184,12 +184,12 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
                                     Units[j].UnitHealth -= data["Enemy"][Enemies[i].EnemyType]["EnemyDamage"]
 
                         elif data["Enemy"][Enemies[i].EnemyType]["EnemyAttackType"] == "Single":
-                            if Enemies[i].EnemyX - 120 <= Enemies[i].Range and FrontmostUnit(Units,UnitCount) < 120:
+                            if Enemies[i].EnemyX - 120 <= Enemies[i].Range and FrontmostUnit(Units,UnitCount,0,Enemies[i].EnemyX) < 120:
                                 UnitBaseHealth -= data["Enemy"][Enemies[i].EnemyType]["EnemyDamage"]
 
                             for j in range(UnitCount):
                                 if Units[j].UnitX >= Enemies[i].EnemyX - Enemies[i].Range - data["Enemy"][Enemies[i].EnemyType]["EnemyPierce"] and Units[j].UnitX <= Enemies[i].EnemyX - data["Enemy"][Enemies[i].EnemyType]["EnemyBlindspot"]:
-                                    if Units[j].UnitX == FrontmostUnit(Units,UnitCount):
+                                    if Units[j].UnitX == FrontmostUnit(Units,UnitCount,data["Enemy"][Enemies[i].EnemyType]["EnemyBlindspot"],Enemies[i].EnemyX):
                                         Units[j].UnitHealth -= data["Enemy"][Enemies[i].EnemyType]["EnemyDamage"]
                                         break
 
@@ -229,16 +229,16 @@ def EnemyOperations(EnemyCount,Enemies,data,FrameRate,UnitCount,Units,UnitBaseHe
 
 
 
-def FrontmostUnit(Units,UnitCount):
+def FrontmostUnit(Units,UnitCount,EnemyBlindspot,x):
     FrontmostX = Units[0].UnitX
     for i in range(UnitCount):
-        if Units[i].UnitX > FrontmostX:
+        if Units[i].UnitX > FrontmostX and Units[i].UnitX <= x - EnemyBlindspot:
             FrontmostX = Units[i].UnitX
     return FrontmostX
 
-def FrontmostEnemy(Enemies,EnemyCount):
+def FrontmostEnemy(Enemies,EnemyCount,UnitBlindspot,x):
     FrontmostEnemyX = Enemies[0].EnemyX
     for i in range(EnemyCount):
-        if Enemies[i].EnemyX < FrontmostEnemyX:
+        if Enemies[i].EnemyX < FrontmostEnemyX and Enemies[i].EnemyX >= x + UnitBlindspot:
             FrontmostEnemyX = Enemies[i].EnemyX
     return FrontmostEnemyX
