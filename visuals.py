@@ -10,6 +10,7 @@ RED = (255,0,0)
 PURPLE = (128,0,128)
 ORANGE = (255, 165, 0)
 YELLOW = (255, 215, 0)
+mini = pygame.font.Font("Fonts/MinecraftTen-VGORe.ttf", 25)
 
 
 WIDTH,HEIGHT = 1250,750
@@ -88,7 +89,11 @@ def DrawHealth(UnitCount,Units,screen,Enemies,data,EnemyY,EnemyCount,UnitY,ShowH
 
 def DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,FrameRate,AssignedButtonTypes,JewButtonError,JewButtonSetup,Playing,StartButtonSetup):
     pygame.draw.rect(screen,BLACK,(90,515,770,220))
+    text1 = ["1","2","3","4","5"]
+    text2 = ["6","7","8","9","0"]
     for i in range(5):
+        num1 = mini.render(text1[i], True, BLACK)
+        num2 = mini.render(text2[i], True, BLACK)
         if ButtonError[i] == False:
             screen.blit(UnitButtonSetup[AssignedButtonTypes[i]], (100 + (150 * i),500 + 25))
         else:
@@ -98,6 +103,8 @@ def DrawButtons(screen,UnitButton,UnitButtonSetup,ButtonError,Cooldown,data,Fram
             screen.blit(UnitButtonSetup[AssignedButtonTypes[i+5]], (100 + (150 * i),600 + 25))
         else:
             screen.blit(tint_image_red(UnitButtonSetup[AssignedButtonTypes[i+5]],0.6), (100 + (150 * i),600 + 25))
+        screen.blit(num1,num1.get_rect(topleft=(105 + (150 * i),500 + 30)))
+        screen.blit(num2,num2.get_rect(topleft=(105 + (150 * i),600 + 30)))
         if Cooldown[i] < data["Units"][AssignedButtonTypes[i]]["UnitCooldown"] * FrameRate:
             full_overlay = pygame.Surface((150, 100), pygame.SRCALPHA)
             full_overlay.fill((0, 0, 0, 100))
